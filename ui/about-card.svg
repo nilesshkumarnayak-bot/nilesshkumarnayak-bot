@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="218" viewBox="0 0 1200 218" fill="none" role="img" aria-label="About Nilesh Kumar Nayak">
+  <defs>
+    <linearGradient id="abBg" x1="0" y1="0" x2="1200" y2="218" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#090d1a"/>
+      <stop offset="100%" stop-color="#0e1528"/>
+    </linearGradient>
+    <linearGradient id="abStroke" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7c3aed" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0.5"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="1198" height="216" rx="18" fill="url(#abBg)" stroke="url(#abStroke)" stroke-width="1.4"/>
+  <rect x="1" y="1" width="1198" height="38" rx="18" fill="#111827"/>
+  <rect x="1" y="22" width="1198" height="17" fill="#111827"/>
+  <circle cx="26" cy="20" r="5" fill="#fb7185"/>
+  <circle cx="44" cy="20" r="5" fill="#fbbf24"/>
+  <circle cx="62" cy="20" r="5" fill="#34d399"/>
+  <text x="86" y="24" fill="#94a3b8" font-family="'SFMono-Regular',Consolas,Menlo,monospace" font-size="12">nilesh@dev:~ $ cat profile.yml</text>
+  <rect x="304" y="13" width="7" height="14" fill="#22d3ee">
+    <animate attributeName="opacity" values="1;0;1" dur="1.1s" repeatCount="indefinite"/>
+  </rect>
+  <text x="34" y="76" fill="#475569" font-family="'SFMono-Regular',Consolas,Menlo,monospace" font-size="13.5">01</text><text x="72" y="76" fill="#8b5cf6" font-family="'SFMono-Regular',Consolas,Menlo,monospace" font-size="13.5" font-weight="700">role:</text><text x="172" y="76" fill="#67e8f9" font-family="'SFMono-Regular',Consolas,Menlo,monospace" font-size="13.5">&quot;Web &amp; Android Developer&quot;</text><text x="34" y="103" fill="#475569" font-family="'SFMono-Regular',Consolas,Menlo,monospace" font-size="13.5">02</text><text x="72" y="103" fill="#8b5cf6" font-family="'SFMono-Regular',Consolas,Menlo,monospace" font-size="13.5" font-weight="700">location:</text><text x="172" y="103" fill="#a7f3d0" font-family="'SFMono-Regular',Consolas,Menlo,monospace" font-size="13.5">&quot;India&quot;</text><text x="34" y="130" fill="#475569" font-family="'SFMono-Regular',Consolas,Menlo,monospace" font-size="13.5">03</text><text x="72" y="130" fill="#8b5cf6" font-family="'SFMono-Regular',Consolas,Menlo,monospace" font-size="13.5" font-weight="700">flagship:</text><text x="172" y="130" fill="#ddd6fe" font-family="'SFMono-Regular',Consolas,Menlo,monospace" font-size="13.5">&quot;VYBORA Music — Open-Source Android Player (Kotlin, GPL-3.0)&quot;</text><text x="34" y="157" fill="#475569" font-family="'SFMono-Regular',Consolas,Menlo,monospace" font-size="13.5">04</text><text x="72" y="157" fill="#8b5cf6" font-family="'SFMono-Regular',Consolas,Menlo,monospace" font-size="13.5" font-weight="700">crafting:</text><text x="172" y="157" fill="#fde68a" font-family="'SFMono-Regular',Consolas,Menlo,monospace" font-size="13.5">[&quot;Android Apps&quot;, &quot;3D Interactive Web&quot;, &quot;Full-Stack Platforms&quot;]</text><text x="34" y="184" fill="#475569" font-family="'SFMono-Regular',Consolas,Menlo,monospace" font-size="13.5">05</text><text x="72" y="184" fill="#8b5cf6" font-family="'SFMono-Regular',Consolas,Menlo,monospace" font-size="13.5" font-weight="700">motto:</text><text x="172" y="184" fill="#f9a8d4" font-family="'SFMono-Regular',Consolas,Menlo,monospace" font-size="13.5">&quot;Clean architecture, privacy-first UX, zero bloat.&quot;</text>
+</svg>

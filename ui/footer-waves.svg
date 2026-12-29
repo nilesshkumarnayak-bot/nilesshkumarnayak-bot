@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="120" viewBox="0 0 1200 120" fill="none" role="img" aria-label="Footer Waves">
+  <defs>
+    <linearGradient id="wave1" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7c3aed" stop-opacity="0.45"/>
+      <stop offset="50%" stop-color="#22d3ee" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0.45"/>
+    </linearGradient>
+    <linearGradient id="wave2" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0.25"/>
+    </linearGradient>
+  </defs>
+  <path d="M0 64 Q 300 18 600 64 T 1200 64 L 1200 120 L 0 120 Z" fill="url(#wave2)">
+    <animate attributeName="d" values="M0 64 Q 300 18 600 64 T 1200 64 L 1200 120 L 0 120 Z;M0 54 Q 300 94 600 54 T 1200 54 L 1200 120 L 0 120 Z;M0 64 Q 300 18 600 64 T 1200 64 L 1200 120 L 0 120 Z" dur="6s" repeatCount="indefinite"/>
+  </path>
+  <path d="M0 76 Q 300 108 600 76 T 1200 76 L 1200 120 L 0 120 Z" fill="url(#wave1)">
+    <animate attributeName="d" values="M0 76 Q 300 108 600 76 T 1200 76 L 1200 120 L 0 120 Z;M0 84 Q 300 44 600 84 T 1200 84 L 1200 120 L 0 120 Z;M0 76 Q 300 108 600 76 T 1200 76 L 1200 120 L 0 120 Z" dur="4.8s" repeatCount="indefinite"/>
+  </path>
+  <text x="600" y="102" text-anchor="middle" fill="#e2e8f0" font-family="'SFMono-Regular',Consolas,Menlo,monospace" font-size="12.5" font-weight="600">Nilesh Kumar Nayak · Crafted with Custom SVGs &amp; Open Source</text>
+</svg>

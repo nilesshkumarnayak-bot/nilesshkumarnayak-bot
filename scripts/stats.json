@@ -1,0 +1,33 @@
+{
+  "repo_count": 10,
+  "total_stars": 1,
+  "contributions": 109,
+  "commits": 99,
+  "langs": [
+    {
+      "name": "Kotlin",
+      "pct": 75.0,
+      "color": "#8b5cf6"
+    },
+    {
+      "name": "HTML",
+      "pct": 15.6,
+      "color": "#f97316"
+    },
+    {
+      "name": "TypeScript",
+      "pct": 5.1,
+      "color": "#38bdf8"
+    },
+    {
+      "name": "JavaScript",
+      "pct": 1.8,
+      "color": "#facc15"
+    },
+    {
+      "name": "C++",
+      "pct": 1.6,
+      "color": "#4ade80"
+    }
+  ]
+}

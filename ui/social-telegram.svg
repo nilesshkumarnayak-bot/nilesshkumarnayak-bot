@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="368" height="72" viewBox="0 0 368 72" fill="none" role="img" aria-label="Telegram">
+  <rect x="3" y="3" width="362" height="66" rx="14" fill="#0d1322" stroke="#229ED9" stroke-opacity="0.55" stroke-width="1.3"/>
+  <rect x="16" y="16" width="40" height="40" rx="11" fill="#229ED9" fill-opacity="0.15" stroke="#229ED9" stroke-opacity="0.4"/>
+  <g transform="translate(24, 24)"><path d="M21 4L2 11.5l6.5 2.2L18 7.5l-7.2 7.5.3 4.5 3.2-3 4.2 3.1L21 4z" fill="#229ED9"/></g>
+  <text x="70" y="34" fill="#f8fafc" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif" font-size="15.5" font-weight="700">Telegram</text>
+  <text x="70" y="52" fill="#229ED9" font-family="'SFMono-Regular',Consolas,Menlo,monospace" font-size="12">@Developereeu</text>
+  <text x="346" y="42" text-anchor="end" fill="#94a3b8" font-family="'SFMono-Regular',Consolas,Menlo,monospace" font-size="15">-&gt;</text>
+</svg>

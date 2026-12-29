@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="248" height="68" viewBox="0 0 248 68" fill="none" role="img" aria-label="React">
+  <style>
+    .pulse { animation: breath 3.8s ease-in-out 0.90s infinite; transform-box: fill-box; transform-origin: center; }
+    @keyframes breath { 0%, 100% { transform: scale(1); } 50% { transform: scale(0.975); } }
+  </style>
+  <defs>
+    <filter id="glow_react" x="-15%" y="-30%" width="130%" height="160%">
+      <feGaussianBlur stdDeviation="3.5"/>
+    </filter>
+  </defs>
+  <g class="pulse">
+    <rect x="4" y="4" width="240" height="60" rx="13" fill="none" stroke="#61DAFB" stroke-width="2.5" filter="url(#glow_react)" opacity="0.22">
+      <animate attributeName="opacity" values="0.12;0.42;0.12" dur="3.6s" begin="0.90s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="4" y="4" width="240" height="60" rx="13" fill="#0d1322" stroke="#61DAFB" stroke-opacity="0.55" stroke-width="1.3"/>
+    <rect x="14" y="15" width="38" height="38" rx="10" fill="#61DAFB" fill-opacity="0.13" stroke="#61DAFB" stroke-opacity="0.35"/>
+    <g transform="translate(21, 22)"><circle cx="12" cy="12" r="2.3" fill="#61DAFB"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" stroke="#61DAFB" stroke-width="1.6" fill="none"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" stroke="#61DAFB" stroke-width="1.6" fill="none" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" stroke="#61DAFB" stroke-width="1.6" fill="none" transform="rotate(120 12 12)"/></g>
+    <text x="64" y="34" fill="#f8fafc" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif" font-size="15.5" font-weight="700">React</text>
+    <text x="64" y="50" fill="#61DAFB" font-family="'SFMono-Regular',Consolas,Menlo,monospace" font-size="10.5" font-weight="600">UI COMPONENTS</text>
+  </g>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="156" viewBox="0 0 1200 156" fill="none" role="img" aria-label="Let us build together">
+  <defs>
+    <linearGradient id="ctaBg" x1="0" y1="0" x2="1200" y2="156" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#130f26"/>
+      <stop offset="50%" stop-color="#0d152a"/>
+      <stop offset="100%" stop-color="#081c24"/>
+    </linearGradient>
+    <linearGradient id="ctaBorder" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.7"/>
+      <stop offset="50%" stop-color="#22d3ee" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0.7"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="1198" height="154" rx="18" fill="url(#ctaBg)" stroke="url(#ctaBorder)" stroke-width="1.5"/>
+  <text x="44" y="54" fill="#67e8f9" font-family="'SFMono-Regular',Consolas,Menlo,monospace" font-size="12" font-weight="700" letter-spacing="1.6">OPEN FOR COLLABORATION &amp; FREELANCE</text>
+  <text x="44" y="92" fill="#f8fafc" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif" font-size="28" font-weight="800">Have an Android app or Web idea? Let's ship it.</text>
+  <text x="44" y="122" fill="#cbd5e1" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif" font-size="15">Reach out via Telegram (@Developereeu) or explore my portfolio at nilesshkumarnayak-bot.github.io</text>
+  <rect x="944" y="52" width="212" height="50" rx="14" fill="#7c3aed"/>
+  <text x="1050" y="83" text-anchor="middle" fill="#ffffff" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif" font-size="15.5" font-weight="700">Say Hello -&gt;</text>
+</svg>

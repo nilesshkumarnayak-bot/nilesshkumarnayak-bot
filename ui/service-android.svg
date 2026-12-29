@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="468" height="148" viewBox="0 0 468 148" fill="none" role="img" aria-label="Android Engineering">
+  <rect x="4" y="4" width="460" height="140" rx="16" fill="#0c1222" stroke="#3DDC84" stroke-opacity="0.48" stroke-width="1.3"/>
+  <rect x="22" y="22" width="44" height="44" rx="12" fill="#3DDC84" fill-opacity="0.14" stroke="#3DDC84" stroke-opacity="0.4"/>
+  <g transform="translate(32, 32)"><path d="M6 10h12v9a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-9z" fill="#3DDC84"/></g>
+  <text x="80" y="42" fill="#f8fafc" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif" font-size="18" font-weight="800">Android Engineering</text>
+  <text x="80" y="62" fill="#3DDC84" font-family="'SFMono-Regular',Consolas,Menlo,monospace" font-size="11" font-weight="700">PRODUCTION ENGINEERING</text>
+  <text x="22" y="96" fill="#cbd5e1" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif" font-size="13.5">Native Kotlin apps, Jetpack Compose UI,</text>
+  <text x="22" y="118" fill="#94a3b8" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif" font-size="13.5">media playback engines &amp; APK release pipelines.</text>
+</svg>

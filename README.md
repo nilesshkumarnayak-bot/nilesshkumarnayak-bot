@@ -1,111 +1,105 @@
 <div align="center">
 
-<img src="./assets/header.svg" alt="Nilesh Kumar Nayak — Web & Android Developer" width="100%" />
+<img src="./ui/hero-banner.svg" alt="Nilesh Kumar Nayak — Web & Android Developer" width="100%" />
 
 <br/><br/>
 
 <a href="https://nilesshkumarnayak-bot.github.io">
-  <img src="https://img.shields.io/badge/Portfolio-nilesshkumarnayak--bot.github.io-7c3aed?style=for-the-badge&logo=googlechrome&logoColor=white&labelColor=0f172a" alt="Portfolio" />
+  <img src="https://img.shields.io/badge/Portfolio-nilesshkumarnayak--bot.github.io-7c3aed?style=for-the-badge&logo=googlechrome&logoColor=white&labelColor=0b1120" alt="Portfolio" />
 </a>
 <a href="https://github.com/nilesshkumarnayak-bot/VYBORA-Music">
-  <img src="https://img.shields.io/badge/Flagship_App-VYBORA_Music-06b6d4?style=for-the-badge&logo=android&logoColor=white&labelColor=0f172a" alt="VYBORA Music" />
+  <img src="https://img.shields.io/badge/Open_Source-VYBORA_Music-06b6d4?style=for-the-badge&logo=android&logoColor=white&labelColor=0b1120" alt="VYBORA Music" />
 </a>
 <a href="https://t.me/Developereeu">
-  <img src="https://img.shields.io/badge/Telegram-@Developereeu-229ED9?style=for-the-badge&logo=telegram&logoColor=white&labelColor=0f172a" alt="Telegram" />
+  <img src="https://img.shields.io/badge/Telegram-@Developereeu-229ED9?style=for-the-badge&logo=telegram&logoColor=white&labelColor=0b1120" alt="Telegram" />
 </a>
-<img src="https://komarev.com/ghpvc/?username=nilesshkumarnayak-bot&style=for-the-badge&color=10b981&labelColor=0f172a&label=PROFILE+VIEWS" alt="Profile Views" />
-
-</div>
-
-<img src="./assets/divider.svg" width="100%" alt="" />
-
-### About Me
-
-```yaml
-developer:
-  name: "Nilesh Kumar Nayak"
-  role: "Web & Android Developer"
-  location: "India"
-  focus:
-    - "Privacy-friendly open-source Android music apps (Kotlin / Jetpack Compose)"
-    - "Interactive 3D web experiences & responsive UI/UX"
-    - "Full-stack web platforms (JavaScript, PHP, MariaDB, Firebase)"
-  currently_maintaining: "VYBORA Music (GPL-3.0)"
-```
-
-<img src="./assets/divider.svg" width="100%" alt="" />
-
-### Featured Open-Source Projects
-
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <h3>🎵 <a href="https://github.com/nilesshkumarnayak-bot/VYBORA-Music">VYBORA Music</a></h3>
-      <p>Sleek, modern, privacy-friendly open-source Android music player built with Kotlin &amp; Material You (forked from Mochy Music, GPL-3.0) with GitHub Releases auto-update.</p>
-      <img src="https://img.shields.io/github/v/release/nilesshkumarnayak-bot/VYBORA-Music?style=flat-square&color=10b981&labelColor=0f172a" alt="VYBORA Release" />
-      <img src="https://img.shields.io/github/stars/nilesshkumarnayak-bot/VYBORA-Music?style=flat-square&color=f59e0b&labelColor=0f172a" alt="VYBORA Stars" />
-      <img src="https://img.shields.io/badge/Kotlin-Android-7c3aed?style=flat-square&labelColor=0f172a" alt="Kotlin" />
-    </td>
-    <td width="50%" valign="top">
-      <h3>🎧 <a href="https://github.com/nilesshkumarnayak-bot/royal-beats-user">Royal Beats Official</a></h3>
-      <p>Full-stack music platform split into dedicated <a href="https://github.com/nilesshkumarnayak-bot/royal-beats-user">User App</a> and <a href="https://github.com/nilesshkumarnayak-bot/royal-beats-admin">Admin Console</a> repositories.</p>
-      <img src="https://img.shields.io/badge/Web_App-Music_Platform-06b6d4?style=flat-square&labelColor=0f172a" alt="Royal Beats" />
-      <img src="https://img.shields.io/badge/User_%26_Admin-Open_Source-6366f1?style=flat-square&labelColor=0f172a" alt="Open Source" />
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <h3>🌐 <a href="https://github.com/nilesshkumarnayak-bot/3d-portfolio">3D Interactive Portfolio</a></h3>
-      <p>Interactive 3D developer showcase crafted with modern web animations and responsive design.</p>
-      <img src="https://img.shields.io/badge/3D_Web-Interactive-8b5cf6?style=flat-square&labelColor=0f172a" alt="3D Web" />
-      <a href="https://nilesshkumarnayak-bot.github.io"><img src="https://img.shields.io/badge/Live-Portfolio-22d3ee?style=flat-square&labelColor=0f172a" alt="Live Portfolio" /></a>
-    </td>
-    <td width="50%" valign="top">
-      <h3>🎬 <a href="https://github.com/nilesshkumarnayak-bot/CineVanta-Updates">CineVanta Android</a></h3>
-      <p>Android app release channel and update distribution repository for CineVanta APK builds.</p>
-      <img src="https://img.shields.io/badge/Android-APK_Releases-34d399?style=flat-square&labelColor=0f172a" alt="CineVanta" />
-    </td>
-  </tr>
-</table>
-
-<img src="./assets/divider.svg" width="100%" alt="" />
-
-### Tech Stack & Tools
-
-<div align="center">
-
-**Mobile & Android**
-<br/>
-<img src="https://img.shields.io/badge/Kotlin-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white" alt="Kotlin" />
-<img src="https://img.shields.io/badge/Android-3DDC84?style=for-the-badge&logo=android&logoColor=black" alt="Android" />
-<img src="https://img.shields.io/badge/Jetpack%20Compose-4285F4?style=for-the-badge&logo=jetpackcompose&logoColor=white" alt="Jetpack Compose" />
-<img src="https://img.shields.io/badge/Gradle-02303A?style=for-the-badge&logo=gradle&logoColor=white" alt="Gradle" />
+<img src="https://komarev.com/ghpvc/?username=nilesshkumarnayak-bot&style=for-the-badge&color=10b981&labelColor=0b1120&label=PROFILE+VIEWS" alt="Profile Views" />
 
 <br/><br/>
 
-**Web, Backend & Cloud**
+<img src="./ui/about-card.svg" alt="About Nilesh Kumar Nayak" width="100%" />
+
+<br/><br/>
+
+<img src="./ui/heading-skills.svg" alt="Tech Stack & Engineering Tools" width="100%" />
+
+<p align="center">
+  <a href="https://kotlinlang.org/"><img src="./ui/skill-kotlin.svg" alt="Kotlin" width="24%" /></a>
+  <a href="https://developer.android.com/"><img src="./ui/skill-android.svg" alt="Android SDK" width="24%" /></a>
+  <a href="https://developer.android.com/jetpack/compose"><img src="./ui/skill-compose.svg" alt="Jetpack Compose" width="24%" /></a>
+  <a href="https://gradle.org/"><img src="./ui/skill-gradle.svg" alt="Gradle" width="24%" /></a>
+  <a href="https://www.typescriptlang.org/"><img src="./ui/skill-typescript.svg" alt="TypeScript" width="24%" /></a>
+  <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript"><img src="./ui/skill-javascript.svg" alt="JavaScript" width="24%" /></a>
+  <a href="https://react.dev/"><img src="./ui/skill-react.svg" alt="React" width="24%" /></a>
+  <a href="https://tailwindcss.com/"><img src="./ui/skill-tailwind.svg" alt="Tailwind CSS" width="24%" /></a>
+  <a href="https://developer.mozilla.org/en-US/docs/Web/HTML"><img src="./ui/skill-html.svg" alt="HTML5" width="24%" /></a>
+  <a href="https://developer.mozilla.org/en-US/docs/Web/CSS"><img src="./ui/skill-css.svg" alt="CSS3" width="24%" /></a>
+  <a href="https://www.php.net/"><img src="./ui/skill-php.svg" alt="PHP" width="24%" /></a>
+  <a href="https://mariadb.org/"><img src="./ui/skill-mariadb.svg" alt="MariaDB" width="24%" /></a>
+  <a href="https://firebase.google.com/"><img src="./ui/skill-firebase.svg" alt="Firebase" width="24%" /></a>
+  <a href="https://nodejs.org/"><img src="./ui/skill-nodejs.svg" alt="Node.js" width="24%" /></a>
+  <a href="https://git-scm.com/"><img src="./ui/skill-git.svg" alt="Git & GitHub" width="24%" /></a>
+  <a href="https://termux.dev/"><img src="./ui/skill-linux.svg" alt="Linux / Termux" width="24%" /></a>
+</p>
+
 <br/>
-<img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5" />
-<img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white" alt="CSS3" />
-<img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript" />
-<img src="https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white" alt="PHP" />
-<img src="https://img.shields.io/badge/MariaDB-003545?style=for-the-badge&logo=mariadb&logoColor=white" alt="MariaDB" />
-<img src="https://img.shields.io/badge/Firebase-FFCA28?style=for-the-badge&logo=firebase&logoColor=black" alt="Firebase" />
-<img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white" alt="Git" />
 
-</div>
+<img src="./ui/heading-projects.svg" alt="Featured Projects & Releases" width="100%" />
 
-<img src="./assets/divider.svg" width="100%" alt="" />
-
-### GitHub Activity
-
-<div align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=nilesshkumarnayak-bot&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0b1120&title_color=67e8f9&icon_color=8b5cf6&text_color=cbd5e1" alt="Nilesh GitHub Stats" height="170" />
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=nilesshkumarnayak-bot&layout=compact&theme=tokyonight&hide_border=true&bg_color=0b1120&title_color=67e8f9&text_color=cbd5e1" alt="Top Languages" height="170" />
-</div>
+<p align="center">
+  <a href="https://github.com/nilesshkumarnayak-bot/VYBORA-Music"><img src="./ui/project-vybora.svg" alt="VYBORA Music" width="48%" /></a>
+  <a href="https://github.com/nilesshkumarnayak-bot/royal-beats-user"><img src="./ui/project-royal-beats.svg" alt="Royal Beats Official" width="48%" /></a>
+  <a href="https://github.com/nilesshkumarnayak-bot/3d-portfolio"><img src="./ui/project-3d-portfolio.svg" alt="3D Interactive Portfolio" width="48%" /></a>
+  <a href="https://github.com/nilesshkumarnayak-bot/CineVanta-Updates"><img src="./ui/project-cinevanta.svg" alt="CineVanta Android" width="48%" /></a>
+  <a href="https://nilesshkumarnayak-bot.github.io"><img src="./ui/project-portfolio.svg" alt="Personal Portfolio" width="48%" /></a>
+  <a href="https://github.com/nilesshkumarnayak-bot/PersonalBlog"><img src="./ui/project-personalblog.svg" alt="PersonalBlog" width="48%" /></a>
+</p>
 
 <br/>
 
-<div align="center">
-  <sub>Crafted with ❤️ by <a href="https://nilesshkumarnayak-bot.github.io">Nilesh Kumar Nayak</a> · Open Source under GPL &amp; MIT</sub>
+<img src="./ui/heading-services.svg" alt="What I Build" width="100%" />
+
+<p align="center">
+  <img src="./ui/service-android.svg" alt="Android Engineering" width="48%" />
+  <img src="./ui/service-web.svg" alt="Modern Web & 3D UI" width="48%" />
+  <img src="./ui/service-backend.svg" alt="Backend & REST APIs" width="48%" />
+  <img src="./ui/service-cloud.svg" alt="Databases & Automation" width="48%" />
+</p>
+
+<br/>
+
+<img src="./ui/heading-stats.svg" alt="GitHub Stats & Languages" width="100%" />
+
+<img src="./ui/stats-dashboard.svg" alt="Nilesh GitHub Stats Dashboard" width="100%" />
+
+<br/><br/>
+
+<img src="./ui/heading-snake.svg" alt="Contribution Snake" width="100%" />
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/nilesshkumarnayak-bot/nilesshkumarnayak-bot/output/github-snake-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/nilesshkumarnayak-bot/nilesshkumarnayak-bot/output/github-snake.svg" />
+  <img alt="Contribution snake" src="https://raw.githubusercontent.com/nilesshkumarnayak-bot/nilesshkumarnayak-bot/output/github-snake-dark.svg" width="100%" />
+</picture>
+
+<br/><br/>
+
+<img src="./ui/heading-connect.svg" alt="Find Me Online" width="100%" />
+
+<p align="center">
+  <a href="https://nilesshkumarnayak-bot.github.io"><img src="./ui/social-portfolio.svg" alt="Portfolio" width="32%" /></a>
+  <a href="https://t.me/Developereeu"><img src="./ui/social-telegram.svg" alt="Telegram" width="32%" /></a>
+  <a href="https://github.com/nilesshkumarnayak-bot"><img src="./ui/social-github.svg" alt="GitHub" width="32%" /></a>
+</p>
+
+<br/>
+
+<a href="https://t.me/Developereeu">
+  <img src="./ui/cta-banner.svg" alt="Let's Build Something Together" width="100%" />
+</a>
+
+<br/><br/>
+
+<img src="./ui/footer-waves.svg" alt="Nilesh Kumar Nayak Footer" width="100%" />
+
 </div>

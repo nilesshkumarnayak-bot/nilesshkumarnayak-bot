@@ -1,0 +1,473 @@
+#!/usr/bin/env python3
+"""Generate cohesive dark-obsidian animated SVG UI components for the GitHub profile."""
+
+from __future__ import annotations
+
+import html
+import json
+import os
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+UI_DIR = ROOT / "ui"
+
+
+def esc(value: str) -> str:
+    return html.escape(str(value), quote=True)
+
+
+def write_svg(filename: str, content: str) -> None:
+    UI_DIR.mkdir(parents=True, exist_ok=True)
+    (UI_DIR / filename).write_text(content.strip() + "\n", encoding="utf-8")
+
+
+def render_hero_banner() -> None:
+    bars = []
+    durations = [1.4, 1.7, 1.25, 1.9, 1.5, 1.65, 1.35, 1.8, 1.45, 1.75, 1.55, 1.3]
+    heights = [(38, 72), (58, 22), (68, 30), (44, 76), (62, 24), (48, 74), (66, 28), (52, 72), (60, 26), (40, 70), (56, 24), (46, 68)]
+    for i, (dur, (h1, h2)) in enumerate(zip(durations, heights)):
+        x = i * 20
+        y1 = 84 - h1
+        y2 = 84 - h2
+        bars.append(
+            f'<rect x="{x}" y="{y1}" width="11" height="{h1}" rx="5.5" fill="url(#eqGrad)">'
+            f'<animate attributeName="height" values="{h1};{h2};{h1}" dur="{dur}s" repeatCount="indefinite"/>'
+            f'<animate attributeName="y" values="{y1};{y2};{y1}" dur="{dur}s" repeatCount="indefinite"/>'
+            f"</rect>"
+        )
+
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" fill="none" role="img" aria-label="Nilesh Kumar Nayak Header">
+  <style>
+    @keyframes scan {{ 0% {{ transform: translateX(-1200px); }} 100% {{ transform: translateX(1200px); }} }}
+    .scan {{ animation: scan 6.5s linear infinite; }}
+  </style>
+  <defs>
+    <linearGradient id="heroBg" x1="0" y1="0" x2="1200" y2="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#050814"/>
+      <stop offset="50%" stop-color="#0b1122"/>
+      <stop offset="100%" stop-color="#060a16"/>
+    </linearGradient>
+    <radialGradient id="glowLeft" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(180 55) rotate(28) scale(460 270)">
+      <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowRight" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1020 245) rotate(-25) scale(460 260)">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="nameGrad" x1="68" y1="95" x2="660" y2="175" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="55%" stop-color="#ddd6fe"/>
+      <stop offset="100%" stop-color="#67e8f9"/>
+    </linearGradient>
+    <linearGradient id="eqGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="50%" stop-color="#8b5cf6"/>
+      <stop offset="100%" stop-color="#6366f1"/>
+    </linearGradient>
+    <linearGradient id="borderGrad" x1="0" y1="0" x2="1200" y2="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.55"/>
+      <stop offset="50%" stop-color="#22d3ee" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0.45"/>
+    </linearGradient>
+    <linearGradient id="shimmer" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="heroGrid" width="38" height="38" patternUnits="userSpaceOnUse">
+      <path d="M 38 0 L 0 0 0 38" fill="none" stroke="#94a3b8" stroke-opacity="0.065" stroke-width="1"/>
+    </pattern>
+    <clipPath id="heroClip"><rect width="1200" height="300" rx="22"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#heroClip)">
+    <rect width="1200" height="300" rx="22" fill="url(#heroBg)"/>
+    <rect width="1200" height="300" rx="22" fill="url(#heroGrid)"/>
+    <rect width="1200" height="300" rx="22" fill="url(#glowLeft)"/>
+    <rect width="1200" height="300" rx="22" fill="url(#glowRight)"/>
+    <rect class="scan" x="0" y="0" width="420" height="300" fill="url(#shimmer)" transform="skewX(-18)"/>
+  </g>
+  <rect x="1" y="1" width="1198" height="298" rx="21" stroke="url(#borderGrad)" stroke-width="1.5"/>
+
+  <!-- Status Badge -->
+  <rect x="68" y="46" width="320" height="30" rx="15" fill="#0f172a" fill-opacity="0.9" stroke="#22d3ee" stroke-opacity="0.4"/>
+  <circle cx="88" cy="61" r="4.5" fill="#34d399">
+    <animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite"/>
+  </circle>
+  <text x="103" y="65" fill="#a5f3fc" font-family="'SFMono-Regular',Consolas,Menlo,monospace" font-size="11.5" font-weight="700" letter-spacing="1.4">ANDROID · 3D WEB · OPEN SOURCE</text>
+
+  <!-- Headline -->
+  <text x="68" y="138" fill="url(#nameGrad)" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif" font-size="50" font-weight="800" letter-spacing="-1.2">Nilesh Kumar Nayak</text>
+  <text x="68" y="176" fill="#cbd5e1" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif" font-size="18.5" font-weight="500">Web &amp; Android Developer · Building Music Apps, 3D Web &amp; Full-Stack Systems</text>
+
+  <!-- Metadata Chips -->
+  <rect x="68" y="210" width="224" height="34" rx="10" fill="#0f172a" stroke="#334155"/>
+  <text x="84" y="231" fill="#e2e8f0" font-family="'SFMono-Regular',Consolas,Menlo,monospace" font-size="12.5">@nilesshkumarnayak-bot</text>
+
+  <rect x="304" y="210" width="116" height="34" rx="10" fill="#0f172a" stroke="#334155"/>
+  <text x="322" y="231" fill="#cbd5e1" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="13">India · IN</text>
+
+  <rect x="432" y="210" width="174" height="34" rx="10" fill="#0f172a" stroke="#8b5cf6" stroke-opacity="0.45"/>
+  <text x="450" y="231" fill="#ddd6fe" font-family="'SFMono-Regular',Consolas,Menlo,monospace" font-size="12.5">GPL-3.0 Maintainer</text>
+
+  <!-- Right Panel: Live Equalizer Card -->
+  <g transform="translate(838, 56)">
+    <rect width="294" height="188" rx="18" fill="#0b1120" fill-opacity="0.82" stroke="#8b5cf6" stroke-opacity="0.35"/>
+    <circle cx="24" cy="24" r="5" fill="#fb7185"/>
+    <circle cx="42" cy="24" r="5" fill="#fbbf24"/>
+    <circle cx="60" cy="24" r="5" fill="#34d399"/>
+    <text x="84" y="28" fill="#94a3b8" font-family="'SFMono-Regular',Consolas,Menlo,monospace" font-size="11" letter-spacing="1.1">VYBORA // AUDIO ENGINE</text>
+    <line x1="16" y1="42" x2="278" y2="42" stroke="#1e293b" stroke-width="1"/>
+    <g transform="translate(30, 56)">
+      {''.join(bars)}
+    </g>
+    <text x="24" y="166" fill="#67e8f9" font-family="'SFMono-Regular',Consolas,Menlo,monospace" font-size="11.5">Kotlin · Material You · v10.2.2</text>
+  </g>
+</svg>"""
+    write_svg("hero-banner.svg", svg)
+
+
+def render_about_card() -> None:
+    lines = [
+        ("01", "role", '"Web & Android Developer"', "#67e8f9"),
+        ("02", "location", '"India"', "#a7f3d0"),
+        ("03", "flagship", '"VYBORA Music — Open-Source Android Player (Kotlin, GPL-3.0)"', "#ddd6fe"),
+        ("04", "crafting", '["Android Apps", "3D Interactive Web", "Full-Stack Platforms"]', "#fde68a"),
+        ("05", "motto", '"Clean architecture, privacy-first UX, zero bloat."', "#f9a8d4"),
+    ]
+    rows = []
+    for idx, (num, key, val, color) in enumerate(lines):
+        y = 76 + idx * 27
+        rows.append(
+            f'<text x="34" y="{y}" fill="#475569" font-family="\'SFMono-Regular\',Consolas,Menlo,monospace" font-size="13.5">{num}</text>'
+            f'<text x="72" y="{y}" fill="#8b5cf6" font-family="\'SFMono-Regular\',Consolas,Menlo,monospace" font-size="13.5" font-weight="700">{esc(key)}:</text>'
+            f'<text x="172" y="{y}" fill="{color}" font-family="\'SFMono-Regular\',Consolas,Menlo,monospace" font-size="13.5">{esc(val)}</text>'
+        )
+
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="218" viewBox="0 0 1200 218" fill="none" role="img" aria-label="About Nilesh Kumar Nayak">
+  <defs>
+    <linearGradient id="abBg" x1="0" y1="0" x2="1200" y2="218" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#090d1a"/>
+      <stop offset="100%" stop-color="#0e1528"/>
+    </linearGradient>
+    <linearGradient id="abStroke" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7c3aed" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0.5"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="1198" height="216" rx="18" fill="url(#abBg)" stroke="url(#abStroke)" stroke-width="1.4"/>
+  <rect x="1" y="1" width="1198" height="38" rx="18" fill="#111827"/>
+  <rect x="1" y="22" width="1198" height="17" fill="#111827"/>
+  <circle cx="26" cy="20" r="5" fill="#fb7185"/>
+  <circle cx="44" cy="20" r="5" fill="#fbbf24"/>
+  <circle cx="62" cy="20" r="5" fill="#34d399"/>
+  <text x="86" y="24" fill="#94a3b8" font-family="'SFMono-Regular',Consolas,Menlo,monospace" font-size="12">nilesh@dev:~ $ cat profile.yml</text>
+  <rect x="304" y="13" width="7" height="14" fill="#22d3ee">
+    <animate attributeName="opacity" values="1;0;1" dur="1.1s" repeatCount="indefinite"/>
+  </rect>
+  {''.join(rows)}
+</svg>"""
+    write_svg("about-card.svg", svg)
+
+
+def render_heading(slug: str, kicker: str, title: str, accent: str) -> None:
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="66" viewBox="0 0 1200 66" fill="none" role="img" aria-label="{esc(title)}">
+  <defs>
+    <linearGradient id="hdLine_{slug}" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="{accent}" stop-opacity="0.9"/>
+      <stop offset="45%" stop-color="#22d3ee" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="10" width="5" height="36" rx="2.5" fill="{accent}"/>
+  <text x="18" y="22" fill="{accent}" font-family="'SFMono-Regular',Consolas,Menlo,monospace" font-size="11" font-weight="700" letter-spacing="1.8">{esc(kicker)}</text>
+  <text x="18" y="45" fill="#f8fafc" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif" font-size="22" font-weight="800" letter-spacing="-0.3">{esc(title)}</text>
+  <rect x="0" y="57" width="1200" height="2" rx="1" fill="url(#hdLine_{slug})"/>
+</svg>"""
+    write_svg(f"heading-{slug}.svg", svg)
+
+
+def render_skill_card(slug: str, name: str, tag: str, color: str, icon_svg: str, delay: float) -> None:
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="248" height="68" viewBox="0 0 248 68" fill="none" role="img" aria-label="{esc(name)}">
+  <style>
+    .pulse {{ animation: breath 3.8s ease-in-out {delay:.2f}s infinite; transform-box: fill-box; transform-origin: center; }}
+    @keyframes breath {{ 0%, 100% {{ transform: scale(1); }} 50% {{ transform: scale(0.975); }} }}
+  </style>
+  <defs>
+    <filter id="glow_{slug}" x="-15%" y="-30%" width="130%" height="160%">
+      <feGaussianBlur stdDeviation="3.5"/>
+    </filter>
+  </defs>
+  <g class="pulse">
+    <rect x="4" y="4" width="240" height="60" rx="13" fill="none" stroke="{color}" stroke-width="2.5" filter="url(#glow_{slug})" opacity="0.22">
+      <animate attributeName="opacity" values="0.12;0.42;0.12" dur="3.6s" begin="{delay:.2f}s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="4" y="4" width="240" height="60" rx="13" fill="#0d1322" stroke="{color}" stroke-opacity="0.55" stroke-width="1.3"/>
+    <rect x="14" y="15" width="38" height="38" rx="10" fill="{color}" fill-opacity="0.13" stroke="{color}" stroke-opacity="0.35"/>
+    <g transform="translate(21, 22)">{icon_svg}</g>
+    <text x="64" y="34" fill="#f8fafc" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif" font-size="15.5" font-weight="700">{esc(name)}</text>
+    <text x="64" y="50" fill="{color}" font-family="'SFMono-Regular',Consolas,Menlo,monospace" font-size="10.5" font-weight="600">{esc(tag)}</text>
+  </g>
+</svg>"""
+    write_svg(f"skill-{slug}.svg", svg)
+
+
+def render_project_card(
+    slug: str,
+    title: str,
+    desc1: str,
+    desc2: str,
+    tags: list[str],
+    cta: str,
+    color: str,
+    delay: float,
+) -> None:
+    pills = []
+    px = 24
+    for tag in tags:
+        pw = max(62, len(tag) * 7.6 + 20)
+        pills.append(
+            f'<rect x="{px}" y="148" width="{pw:.0f}" height="24" rx="12" fill="{color}" fill-opacity="0.14" stroke="{color}" stroke-opacity="0.45"/>'
+            f'<text x="{px + pw / 2:.1f}" y="164" text-anchor="middle" fill="{color}" font-family="\'SFMono-Regular\',Consolas,Menlo,monospace" font-size="11.5" font-weight="700">{esc(tag)}</text>'
+        )
+        px += int(pw) + 8
+
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="468" height="224" viewBox="0 0 468 224" fill="none" role="img" aria-label="{esc(title)}">
+  <style>
+    .card {{ animation: cardPulse 4.2s ease-in-out {delay:.2f}s infinite; transform-box: fill-box; transform-origin: center; }}
+    @keyframes cardPulse {{ 0%, 100% {{ transform: scale(1); }} 50% {{ transform: scale(0.985); }} }}
+  </style>
+  <defs>
+    <filter id="pglow_{slug}" x="-10%" y="-15%" width="120%" height="130%">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+    <linearGradient id="pbg_{slug}" x1="0" y1="0" x2="468" y2="224" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#11192e"/>
+    </linearGradient>
+  </defs>
+  <g class="card">
+    <rect x="6" y="6" width="456" height="212" rx="16" fill="none" stroke="{color}" stroke-width="2.5" filter="url(#pglow_{slug})" opacity="0.2">
+      <animate attributeName="opacity" values="0.12;0.4;0.12" dur="4s" begin="{delay:.2f}s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="6" y="6" width="456" height="212" rx="16" fill="url(#pbg_{slug})" stroke="{color}" stroke-opacity="0.55" stroke-width="1.4"/>
+    <path transform="translate(24, 28)" d="M0 4a3 3 0 0 1 3-3h6.5l2.8 3.2H21a3 3 0 0 1 3 3v11.8a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3V4z" fill="{color}" fill-opacity="0.9"/>
+    <text x="58" y="45" fill="#f8fafc" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif" font-size="20" font-weight="800">{esc(title)}</text>
+    <text x="24" y="84" fill="#cbd5e1" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif" font-size="14">{esc(desc1)}</text>
+    <text x="24" y="106" fill="#94a3b8" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif" font-size="14">{esc(desc2)}</text>
+    {''.join(pills)}
+    <line x1="24" y1="186" x2="444" y2="186" stroke="#1e293b" stroke-width="1"/>
+    <text x="24" y="204" fill="#64748b" font-family="'SFMono-Regular',Consolas,Menlo,monospace" font-size="11.5">nilesshkumarnayak-bot</text>
+    <text x="444" y="204" text-anchor="end" fill="{color}" font-family="'SFMono-Regular',Consolas,Menlo,monospace" font-size="12.5" font-weight="700">{esc(cta)}</text>
+  </g>
+</svg>"""
+    write_svg(f"project-{slug}.svg", svg)
+
+
+def render_service_card(slug: str, title: str, line1: str, line2: str, color: str, icon_path: str) -> None:
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="468" height="148" viewBox="0 0 468 148" fill="none" role="img" aria-label="{esc(title)}">
+  <rect x="4" y="4" width="460" height="140" rx="16" fill="#0c1222" stroke="{color}" stroke-opacity="0.48" stroke-width="1.3"/>
+  <rect x="22" y="22" width="44" height="44" rx="12" fill="{color}" fill-opacity="0.14" stroke="{color}" stroke-opacity="0.4"/>
+  <g transform="translate(32, 32)">{icon_path}</g>
+  <text x="80" y="42" fill="#f8fafc" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif" font-size="18" font-weight="800">{esc(title)}</text>
+  <text x="80" y="62" fill="{color}" font-family="'SFMono-Regular',Consolas,Menlo,monospace" font-size="11" font-weight="700">PRODUCTION ENGINEERING</text>
+  <text x="22" y="96" fill="#cbd5e1" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif" font-size="13.5">{esc(line1)}</text>
+  <text x="22" y="118" fill="#94a3b8" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif" font-size="13.5">{esc(line2)}</text>
+</svg>"""
+    write_svg(f"service-{slug}.svg", svg)
+
+
+def render_social_card(slug: str, label: str, handle: str, color: str, icon_svg: str) -> None:
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="368" height="72" viewBox="0 0 368 72" fill="none" role="img" aria-label="{esc(label)}">
+  <rect x="3" y="3" width="362" height="66" rx="14" fill="#0d1322" stroke="{color}" stroke-opacity="0.55" stroke-width="1.3"/>
+  <rect x="16" y="16" width="40" height="40" rx="11" fill="{color}" fill-opacity="0.15" stroke="{color}" stroke-opacity="0.4"/>
+  <g transform="translate(24, 24)">{icon_svg}</g>
+  <text x="70" y="34" fill="#f8fafc" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif" font-size="15.5" font-weight="700">{esc(label)}</text>
+  <text x="70" y="52" fill="{color}" font-family="'SFMono-Regular',Consolas,Menlo,monospace" font-size="12">{esc(handle)}</text>
+  <text x="346" y="42" text-anchor="end" fill="#94a3b8" font-family="'SFMono-Regular',Consolas,Menlo,monospace" font-size="15">-&gt;</text>
+</svg>"""
+    write_svg(f"social-{slug}.svg", svg)
+
+
+def render_stats_dashboard(stats: dict) -> None:
+    repos = int(stats.get("repo_count", 10))
+    contributions = int(stats.get("contributions", 109))
+    commits = int(stats.get("commits", 99))
+    stars = int(stats.get("total_stars", 1))
+    langs = stats.get("langs") or [
+        {"name": "Kotlin", "pct": 42, "color": "#8b5cf6"},
+        {"name": "TypeScript", "pct": 33, "color": "#38bdf8"},
+        {"name": "HTML/CSS", "pct": 15, "color": "#f97316"},
+        {"name": "PHP/SQL", "pct": 10, "color": "#34d399"},
+    ]
+
+    metrics = [
+        ("PUBLIC REPOS", str(repos), "#22d3ee"),
+        ("CONTRIBUTIONS", str(contributions), "#8b5cf6"),
+        ("TOTAL COMMITS", str(commits), "#34d399"),
+        ("STARS EARNED", str(stars), "#f59e0b"),
+    ]
+    metric_cards = []
+    for i, (label, val, color) in enumerate(metrics):
+        x = 24 + i * 288
+        metric_cards.append(
+            f'<rect x="{x}" y="22" width="270" height="88" rx="14" fill="#111827" stroke="{color}" stroke-opacity="0.45"/>'
+            f'<text x="{x + 20}" y="48" fill="#94a3b8" font-family="\'SFMono-Regular\',Consolas,Menlo,monospace" font-size="11.5" font-weight="700" letter-spacing="1.1">{esc(label)}</text>'
+            f'<text x="{x + 20}" y="88" fill="{color}" font-family="-apple-system,BlinkMacSystemFont,\'Segoe UI\',sans-serif" font-size="34" font-weight="800">{esc(val)}</text>'
+        )
+
+    bar_total_w = 1152
+    bar_x = 24.0
+    bar_rects = []
+    legend_items = []
+    for idx, item in enumerate(langs[:5]):
+        pct = float(item["pct"])
+        w = max(8.0, (pct / 100.0) * bar_total_w)
+        if idx == len(langs[:5]) - 1:
+            w = max(8.0, 24 + bar_total_w - bar_x)
+        color = item["color"]
+        bar_rects.append(
+            f'<rect x="{bar_x:.1f}" y="148" width="{w:.1f}" height="12" fill="{color}"/>'
+        )
+        bar_x += w
+        lx = 24 + idx * 225
+        legend_items.append(
+            f'<circle cx="{lx + 6}" cy="184" r="5" fill="{color}"/>'
+            f'<text x="{lx + 18}" y="188" fill="#cbd5e1" font-family="\'SFMono-Regular\',Consolas,Menlo,monospace" font-size="12">{esc(item["name"])} · {pct:.1f}%</text>'
+        )
+
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="214" viewBox="0 0 1200 214" fill="none" role="img" aria-label="GitHub Stats Dashboard">
+  <defs>
+    <clipPath id="langBarClip"><rect x="24" y="148" width="1152" height="12" rx="6"/></clipPath>
+  </defs>
+  <rect x="1" y="1" width="1198" height="212" rx="18" fill="#090d1a" stroke="#334155" stroke-width="1.4"/>
+  {''.join(metric_cards)}
+  <text x="24" y="136" fill="#94a3b8" font-family="'SFMono-Regular',Consolas,Menlo,monospace" font-size="11.5" font-weight="700" letter-spacing="1.2">LANGUAGE DISTRIBUTION ACROSS PUBLIC REPOSITORIES</text>
+  <g clip-path="url(#langBarClip)">{''.join(bar_rects)}</g>
+  {''.join(legend_items)}
+</svg>"""
+    write_svg("stats-dashboard.svg", svg)
+
+
+def render_cta_and_footer() -> None:
+    cta_svg = """<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="156" viewBox="0 0 1200 156" fill="none" role="img" aria-label="Let us build together">
+  <defs>
+    <linearGradient id="ctaBg" x1="0" y1="0" x2="1200" y2="156" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#130f26"/>
+      <stop offset="50%" stop-color="#0d152a"/>
+      <stop offset="100%" stop-color="#081c24"/>
+    </linearGradient>
+    <linearGradient id="ctaBorder" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.7"/>
+      <stop offset="50%" stop-color="#22d3ee" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0.7"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="1198" height="154" rx="18" fill="url(#ctaBg)" stroke="url(#ctaBorder)" stroke-width="1.5"/>
+  <text x="44" y="54" fill="#67e8f9" font-family="'SFMono-Regular',Consolas,Menlo,monospace" font-size="12" font-weight="700" letter-spacing="1.6">OPEN FOR COLLABORATION &amp; FREELANCE</text>
+  <text x="44" y="92" fill="#f8fafc" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif" font-size="28" font-weight="800">Have an Android app or Web idea? Let's ship it.</text>
+  <text x="44" y="122" fill="#cbd5e1" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif" font-size="15">Reach out via Telegram (@Developereeu) or explore my portfolio at nilesshkumarnayak-bot.github.io</text>
+  <rect x="944" y="52" width="212" height="50" rx="14" fill="#7c3aed"/>
+  <text x="1050" y="83" text-anchor="middle" fill="#ffffff" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif" font-size="15.5" font-weight="700">Say Hello -&gt;</text>
+</svg>"""
+    write_svg("cta-banner.svg", cta_svg)
+
+    footer_svg = """<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="120" viewBox="0 0 1200 120" fill="none" role="img" aria-label="Footer Waves">
+  <defs>
+    <linearGradient id="wave1" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7c3aed" stop-opacity="0.45"/>
+      <stop offset="50%" stop-color="#22d3ee" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0.45"/>
+    </linearGradient>
+    <linearGradient id="wave2" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0.25"/>
+    </linearGradient>
+  </defs>
+  <path d="M0 64 Q 300 18 600 64 T 1200 64 L 1200 120 L 0 120 Z" fill="url(#wave2)">
+    <animate attributeName="d" values="M0 64 Q 300 18 600 64 T 1200 64 L 1200 120 L 0 120 Z;M0 54 Q 300 94 600 54 T 1200 54 L 1200 120 L 0 120 Z;M0 64 Q 300 18 600 64 T 1200 64 L 1200 120 L 0 120 Z" dur="6s" repeatCount="indefinite"/>
+  </path>
+  <path d="M0 76 Q 300 108 600 76 T 1200 76 L 1200 120 L 0 120 Z" fill="url(#wave1)">
+    <animate attributeName="d" values="M0 76 Q 300 108 600 76 T 1200 76 L 1200 120 L 0 120 Z;M0 84 Q 300 44 600 84 T 1200 84 L 1200 120 L 0 120 Z;M0 76 Q 300 108 600 76 T 1200 76 L 1200 120 L 0 120 Z" dur="4.8s" repeatCount="indefinite"/>
+  </path>
+  <text x="600" y="102" text-anchor="middle" fill="#e2e8f0" font-family="'SFMono-Regular',Consolas,Menlo,monospace" font-size="12.5" font-weight="600">Nilesh Kumar Nayak · Crafted with Custom SVGs &amp; Open Source</text>
+</svg>"""
+    write_svg("footer-waves.svg", footer_svg)
+
+
+def main() -> None:
+    stats_path = Path(sys.argv[1]) if len(sys.argv) > 1 else None
+    stats = {}
+    if stats_path and stats_path.exists():
+        stats = json.loads(stats_path.read_text(encoding="utf-8"))
+
+    render_hero_banner()
+    render_about_card()
+
+    for slug, kicker, title, accent in [
+        ("skills", "01 // ARSENAL", "Tech Stack & Engineering Tools", "#8b5cf6"),
+        ("projects", "02 // OPEN SOURCE", "Featured Projects & Releases", "#22d3ee"),
+        ("services", "03 // CAPABILITIES", "What I Architect & Ship", "#34d399"),
+        ("stats", "04 // TELEMETRY", "GitHub Stats & Languages", "#f59e0b"),
+        ("snake", "05 // CONTRIBUTION GRAPH", "Contribution Snake", "#22d3ee"),
+        ("connect", "06 // CONNECT", "Find Me Online", "#8b5cf6"),
+    ]:
+        render_heading(slug, kicker, title, accent)
+
+    skills = [
+        ("kotlin", "Kotlin", "ANDROID PRIMARY", "#A97BFF", '<path d="M2 2h20L12 12l10 10H2V2z" fill="#A97BFF"/>'),
+        ("android", "Android SDK", "MOBILE APPS", "#3DDC84", '<path d="M6 10h12v9a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-9zm1.5-5.5l1.3 2.2A7 7 0 0 1 12 6c1.2 0 2.3.3 3.2.7l1.3-2.2 1.2.7-1.2 2A6.5 6.5 0 0 1 18 10H6a6.5 6.5 0 0 1 1.5-2.8l-1.2-2 1.2-.7z" fill="#3DDC84"/>'),
+        ("compose", "Jetpack Compose", "DECLARATIVE UI", "#4285F4", '<path d="M12 2l9 5v10l-9 5-9-5V7l9-5zm0 4.2L6.8 9.1v5.8L12 17.8l5.2-2.9V9.1L12 6.2z" fill="#4285F4"/>'),
+        ("gradle", "Gradle", "BUILD SYSTEM", "#22d3ee", '<circle cx="12" cy="12" r="9" stroke="#22d3ee" stroke-width="2.4" fill="none"/><circle cx="12" cy="12" r="3.5" fill="#22d3ee"/>'),
+        ("typescript", "TypeScript", "TYPED WEB", "#3178C6", '<rect x="2" y="2" width="20" height="20" rx="4" fill="#3178C6"/><text x="12" y="16.5" text-anchor="middle" fill="#fff" font-family="sans-serif" font-size="11" font-weight="800">TS</text>'),
+        ("javascript", "JavaScript", "FRONTEND / DOM", "#F7DF1E", '<rect x="2" y="2" width="20" height="20" rx="4" fill="#F7DF1E"/><text x="12" y="16.5" text-anchor="middle" fill="#111" font-family="sans-serif" font-size="11" font-weight="800">JS</text>'),
+        ("react", "React", "UI COMPONENTS", "#61DAFB", '<circle cx="12" cy="12" r="2.3" fill="#61DAFB"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" stroke="#61DAFB" stroke-width="1.6" fill="none"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" stroke="#61DAFB" stroke-width="1.6" fill="none" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" stroke="#61DAFB" stroke-width="1.6" fill="none" transform="rotate(120 12 12)"/>'),
+        ("tailwind", "Tailwind CSS", "UTILITY STYLING", "#38BDF8", '<path d="M12 6c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.9.2 1.6.9 2.3 1.6C13.7 11.8 15 13 18 13c3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.9-.2-1.6-.9-2.3-1.6C16.3 7.2 15 6 12 6zm-6 7.2C2.8 13.2.8 14.8 0 18c1.2-1.6 2.6-2.2 4.2-1.8.9.2 1.6.9 2.3 1.6C7.7 19 9 20.2 12 20.2c3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.9-.2-1.6-.9-2.3-1.6-1.2-1.2-2.5-2.4-5.5-2.4z" fill="#38BDF8"/>'),
+        ("html", "HTML5", "SEMANTIC MARKUP", "#E34F26", '<path d="M3 2h18l-1.6 18.2L12 22l-7.4-1.8L3 2zm4 5.5l.3 3.5h8.2l-.3 3.3-3.2.9-3.2-.9-.2-2.2H6.5l.4 4.4L12 18l5.1-1.5.7-7.5H8.8l-.2-1.5h9.4l.2-2H6.8z" fill="#E34F26"/>'),
+        ("css", "CSS3", "ANIMATIONS / GRID", "#264DE4", '<path d="M3 2h18l-1.6 18.2L12 22l-7.4-1.8L3 2zm3.8 5.5l.2 2h7.6l-.2 2H7.2l.2 2h6.8l-.3 3.1-1.9.6-1.9-.6-.1-1.3H8l.2 2.8 3.8 1.1 3.8-1.1.5-5.6.3-3 .2-2H6.8z" fill="#38bdf8"/>'),
+        ("php", "PHP", "BACKEND APIS", "#8892BF", '<ellipse cx="12" cy="12" rx="10" ry="6.5" fill="#8892BF"/><text x="12" y="15" text-anchor="middle" fill="#0d1322" font-family="sans-serif" font-size="8.5" font-weight="900">PHP</text>'),
+        ("mariadb", "MariaDB / SQL", "DATABASE", "#00B4D8", '<ellipse cx="12" cy="6" rx="8" ry="3" stroke="#00B4D8" stroke-width="2" fill="none"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" stroke="#00B4D8" stroke-width="2" fill="none"/>'),
+        ("firebase", "Firebase", "AUTH & PUSH", "#FFCA28", '<path d="M5 18L7.5 3.5 12 11l3-5 4 12-7 4-7-4z" fill="#FFCA28"/>'),
+        ("nodejs", "Node.js", "RUNTIME / TOOLS", "#5FA04E", '<path d="M12 2l8.5 4.9v9.8L12 21.6l-8.5-4.9V6.9L12 2z" stroke="#5FA04E" stroke-width="2" fill="none"/><text x="12" y="15" text-anchor="middle" fill="#5FA04E" font-family="sans-serif" font-size="8" font-weight="800">JS</text>'),
+        ("git", "Git & GitHub", "CI/CD & WORKFLOW", "#F05032", '<circle cx="7" cy="6" r="2.2" fill="#F05032"/><circle cx="17" cy="12" r="2.2" fill="#F05032"/><circle cx="7" cy="18" r="2.2" fill="#F05032"/><path d="M7 8.2v7.6M9 7l6 3.8" stroke="#F05032" stroke-width="2"/>'),
+        ("linux", "Linux / Termux", "SERVER & SHELL", "#34d399", '<rect x="3" y="4" width="18" height="16" rx="3" stroke="#34d399" stroke-width="2" fill="none"/><path d="M7 10l3 2.5L7 15m5 0h5" stroke="#34d399" stroke-width="2" stroke-linecap="round"/>'),
+    ]
+    for i, (slug, name, tag, color, icon_svg) in enumerate(skills):
+        render_skill_card(slug, name, tag, color, icon_svg, delay=i * 0.15)
+
+    projects = [
+        ("vybora", "VYBORA Music", "Open-source Android music player crafted in", "Kotlin & Material You with GitHub Releases.", ["Kotlin", "Android", "GPL-3.0"], "View Repo ->", "#8b5cf6"),
+        ("royal-beats", "Royal Beats Official", "Full-stack music platform split across dedicated", "User Player & Admin Control repositories.", ["TypeScript", "Music App", "Full-Stack"], "Explore App ->", "#22d3ee"),
+        ("3d-portfolio", "3D Interactive Portfolio", "Interactive 3D developer portfolio with smooth", "motion design and responsive architecture.", ["3D Web", "TypeScript", "UI/UX"], "View Code ->", "#a78bfa"),
+        ("cinevanta", "CineVanta Android", "Android app release channel and versioned", "APK distribution pipeline on GitHub.", ["Android", "APK Releases", "Mobile"], "Releases ->", "#34d399"),
+        ("portfolio", "Personal Portfolio", "Primary developer showcase hosted live via", "GitHub Pages with structured SEO metadata.", ["HTML/CSS", "JavaScript", "Live Site"], "Visit Site ->", "#38bdf8"),
+        ("personalblog", "PersonalBlog", "Minimal web publishing & blogging frontend", "built for clean reading on desktop & mobile.", ["Web", "Frontend", "Open Source"], "View Repo ->", "#f59e0b"),
+    ]
+    for i, (slug, title, d1, d2, tags, cta, color) in enumerate(projects):
+        render_project_card(slug, title, d1, d2, tags, cta, color, delay=i * 0.25)
+
+    services = [
+        ("android", "Android Engineering", "Native Kotlin apps, Jetpack Compose UI,", "media playback engines & APK release pipelines.", "#3DDC84", '<path d="M6 10h12v9a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-9z" fill="#3DDC84"/>'),
+        ("web", "Modern Web & 3D UI", "High-impact responsive websites, 3D scenes,", "and sleek dark-glass developer experiences.", "#22d3ee", '<circle cx="12" cy="12" r="9" stroke="#22d3ee" stroke-width="2" fill="none"/>'),
+        ("backend", "Backend & REST APIs", "Custom PHP & Node.js endpoints, auth flows,", "admin dashboards, and payment integrations.", "#8b5cf6", '<path d="M4 7h16v4H4zm0 6h16v4H4z" fill="#8b5cf6"/>'),
+        ("cloud", "Databases & Automation", "MariaDB/MySQL schemas, Firebase, Termux/VPS", "deployments, and GitHub Actions workflows.", "#f59e0b", '<ellipse cx="12" cy="7" rx="8" ry="3" stroke="#f59e0b" stroke-width="2" fill="none"/><path d="M4 7v10c0 1.7 3.6 3 8 3s8-1.3 8-3V7" stroke="#f59e0b" stroke-width="2" fill="none"/>'),
+    ]
+    for slug, title, l1, l2, color, icon in services:
+        render_service_card(slug, title, l1, l2, color, icon)
+
+    socials = [
+        ("portfolio", "Portfolio Website", "nilesshkumarnayak-bot.github.io", "#8b5cf6", '<circle cx="12" cy="12" r="9" stroke="#8b5cf6" stroke-width="2" fill="none"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" stroke="#8b5cf6" stroke-width="1.6" fill="none"/>'),
+        ("telegram", "Telegram", "@Developereeu", "#229ED9", '<path d="M21 4L2 11.5l6.5 2.2L18 7.5l-7.2 7.5.3 4.5 3.2-3 4.2 3.1L21 4z" fill="#229ED9"/>'),
+        ("github", "GitHub", "@nilesshkumarnayak-bot", "#22d3ee", '<path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7 3.6 3.6 0 0 1 .1-2.7s.8-.3 2.8 1a9.5 9.5 0 0 1 5 0c2-1.3 2.8-1 2.8-1a3.6 3.6 0 0 1 .1 2.7 3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10 10 0 0 0 12 2z" fill="#22d3ee"/>'),
+    ]
+    for slug, label, handle, color, icon in socials:
+        render_social_card(slug, label, handle, color, icon)
+
+    render_stats_dashboard(stats)
+    render_cta_and_footer()
+
+
+if __name__ == "__main__":
+    main()
