@@ -3,14 +3,19 @@
 
 from __future__ import annotations
 
+import base64
 import html
+import io
 import json
 import os
 import sys
 from pathlib import Path
 
+from PIL import Image, ImageEnhance, ImageOps
+
 ROOT = Path(__file__).resolve().parent.parent
 UI_DIR = ROOT / "ui"
+PORTRAIT_PATH = ROOT / "assets" / "me-portrait.jpg"
 
 
 def esc(value: str) -> str:
@@ -22,20 +27,67 @@ def write_svg(filename: str, content: str) -> None:
     (UI_DIR / filename).write_text(content.strip() + "\n", encoding="utf-8")
 
 
+def get_portrait_data_uri(size: int = 440, quality: int = 86) -> str:
+    if not PORTRAIT_PATH.exists():
+        return ""
+    img = Image.open(PORTRAIT_PATH).convert("RGB")
+    if img.size != (size, size):
+        img = img.resize((size, size), Image.Resampling.LANCZOS)
+    buf = io.BytesIO()
+    img.save(buf, format="JPEG", quality=quality, optimize=True)
+    b64 = base64.b64encode(buf.getvalue()).decode("ascii")
+    return f"data:image/jpeg;base64,{b64}"
+
+
+def build_ascii_lines(cols: int = 82, rows: int = 42) -> list[str]:
+    if not PORTRAIT_PATH.exists():
+        return []
+    img = Image.open(PORTRAIT_PATH).convert("L")
+    gray = ImageOps.autocontrast(img, cutoff=1)
+    gray = ImageEnhance.Contrast(gray).enhance(1.45)
+    small = gray.resize((cols, rows), Image.Resampling.LANCZOS)
+    chars = " .:-=+*#%@"
+    lines = []
+    for y in range(rows):
+        line = "".join(
+            chars[min(len(chars) - 1, small.getpixel((x, y)) * len(chars) // 256)]
+            for x in range(cols)
+        )
+        lines.append(line)
+    return lines
+
+
 def render_hero_banner() -> None:
     bars = []
     durations = [1.4, 1.7, 1.25, 1.9, 1.5, 1.65, 1.35, 1.8, 1.45, 1.75, 1.55, 1.3]
     heights = [(38, 72), (58, 22), (68, 30), (44, 76), (62, 24), (48, 74), (66, 28), (52, 72), (60, 26), (40, 70), (56, 24), (46, 68)]
     for i, (dur, (h1, h2)) in enumerate(zip(durations, heights)):
-        x = i * 20
-        y1 = 84 - h1
-        y2 = 84 - h2
+        x = i * 19
+        y1 = 82 - h1
+        y2 = 82 - h2
         bars.append(
-            f'<rect x="{x}" y="{y1}" width="11" height="{h1}" rx="5.5" fill="url(#eqGrad)">'
+            f'<rect x="{x}" y="{y1}" width="10" height="{h1}" rx="5" fill="url(#eqGrad)">'
             f'<animate attributeName="height" values="{h1};{h2};{h1}" dur="{dur}s" repeatCount="indefinite"/>'
             f'<animate attributeName="y" values="{y1};{y2};{y1}" dur="{dur}s" repeatCount="indefinite"/>'
             f"</rect>"
         )
+
+    avatar_uri = get_portrait_data_uri(size=220, quality=85)
+    avatar_block = ""
+    if avatar_uri:
+        avatar_block = f"""
+  <!-- Circular Neon Portrait -->
+  <g transform="translate(128, 150)">
+    <circle cx="0" cy="0" r="82" fill="none" stroke="url(#ringGrad)" stroke-width="3.5" stroke-dasharray="18 8">
+      <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="18s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="0" cy="0" r="74" fill="#0b1120" stroke="#22d3ee" stroke-opacity="0.4" stroke-width="1.5"/>
+    <image href="{avatar_uri}" x="-70" y="-70" width="140" height="140" clip-path="url(#avatarClip)" preserveAspectRatio="xMidYMid slice"/>
+    <circle cx="52" cy="52" r="10" fill="#0b1120"/>
+    <circle cx="52" cy="52" r="6.5" fill="#34d399">
+      <animate attributeName="opacity" values="1;0.4;1" dur="2s" repeatCount="indefinite"/>
+    </circle>
+  </g>"""
 
     svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" fill="none" role="img" aria-label="Nilesh Kumar Nayak Header">
   <style>
@@ -48,18 +100,23 @@ def render_hero_banner() -> None:
       <stop offset="50%" stop-color="#0b1122"/>
       <stop offset="100%" stop-color="#060a16"/>
     </linearGradient>
-    <radialGradient id="glowLeft" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(180 55) rotate(28) scale(460 270)">
-      <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.38"/>
+    <radialGradient id="glowLeft" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(150 150) rotate(28) scale(420 260)">
+      <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.40"/>
       <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="glowRight" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1020 245) rotate(-25) scale(460 260)">
       <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.30"/>
       <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="nameGrad" x1="68" y1="95" x2="660" y2="175" gradientUnits="userSpaceOnUse">
+    <linearGradient id="nameGrad" x1="236" y1="95" x2="820" y2="175" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#ffffff"/>
       <stop offset="55%" stop-color="#ddd6fe"/>
       <stop offset="100%" stop-color="#67e8f9"/>
+    </linearGradient>
+    <linearGradient id="ringGrad" x1="-82" y1="-82" x2="82" y2="82" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8b5cf6"/>
+      <stop offset="50%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#34d399"/>
     </linearGradient>
     <linearGradient id="eqGrad" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#22d3ee"/>
@@ -67,8 +124,8 @@ def render_hero_banner() -> None:
       <stop offset="100%" stop-color="#6366f1"/>
     </linearGradient>
     <linearGradient id="borderGrad" x1="0" y1="0" x2="1200" y2="300" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.55"/>
-      <stop offset="50%" stop-color="#22d3ee" stop-opacity="0.45"/>
+      <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.6"/>
+      <stop offset="50%" stop-color="#22d3ee" stop-opacity="0.5"/>
       <stop offset="100%" stop-color="#34d399" stop-opacity="0.45"/>
     </linearGradient>
     <linearGradient id="shimmer" x1="0" y1="0" x2="1" y2="0">
@@ -80,6 +137,7 @@ def render_hero_banner() -> None:
       <path d="M 38 0 L 0 0 0 38" fill="none" stroke="#94a3b8" stroke-opacity="0.065" stroke-width="1"/>
     </pattern>
     <clipPath id="heroClip"><rect width="1200" height="300" rx="22"/></clipPath>
+    <clipPath id="avatarClip"><circle cx="0" cy="0" r="70"/></clipPath>
   </defs>
 
   <g clip-path="url(#heroClip)">
@@ -91,35 +149,37 @@ def render_hero_banner() -> None:
   </g>
   <rect x="1" y="1" width="1198" height="298" rx="21" stroke="url(#borderGrad)" stroke-width="1.5"/>
 
+  {avatar_block}
+
   <!-- Status Badge -->
-  <rect x="68" y="46" width="320" height="30" rx="15" fill="#0f172a" fill-opacity="0.9" stroke="#22d3ee" stroke-opacity="0.4"/>
-  <circle cx="88" cy="61" r="4.5" fill="#34d399">
+  <rect x="238" y="48" width="318" height="30" rx="15" fill="#0f172a" fill-opacity="0.9" stroke="#22d3ee" stroke-opacity="0.4"/>
+  <circle cx="258" cy="63" r="4.5" fill="#34d399">
     <animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite"/>
   </circle>
-  <text x="103" y="65" fill="#a5f3fc" font-family="'SFMono-Regular',Consolas,Menlo,monospace" font-size="11.5" font-weight="700" letter-spacing="1.4">ANDROID · 3D WEB · OPEN SOURCE</text>
+  <text x="273" y="67" fill="#a5f3fc" font-family="'SFMono-Regular',Consolas,Menlo,monospace" font-size="11.5" font-weight="700" letter-spacing="1.4">ANDROID · 3D WEB · OPEN SOURCE</text>
 
   <!-- Headline -->
-  <text x="68" y="138" fill="url(#nameGrad)" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif" font-size="50" font-weight="800" letter-spacing="-1.2">Nilesh Kumar Nayak</text>
-  <text x="68" y="176" fill="#cbd5e1" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif" font-size="18.5" font-weight="500">Web &amp; Android Developer · Building Music Apps, 3D Web &amp; Full-Stack Systems</text>
+  <text x="238" y="136" fill="url(#nameGrad)" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif" font-size="48" font-weight="800" letter-spacing="-1.2">Nilesh Kumar Nayak</text>
+  <text x="238" y="174" fill="#cbd5e1" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif" font-size="17.5" font-weight="500">Web &amp; Android Developer · Music Apps, 3D Web &amp; Full-Stack Systems</text>
 
   <!-- Metadata Chips -->
-  <rect x="68" y="210" width="224" height="34" rx="10" fill="#0f172a" stroke="#334155"/>
-  <text x="84" y="231" fill="#e2e8f0" font-family="'SFMono-Regular',Consolas,Menlo,monospace" font-size="12.5">@nilesshkumarnayak-bot</text>
+  <rect x="238" y="208" width="218" height="34" rx="10" fill="#0f172a" stroke="#334155"/>
+  <text x="254" y="229" fill="#e2e8f0" font-family="'SFMono-Regular',Consolas,Menlo,monospace" font-size="12">@nilesshkumarnayak-bot</text>
 
-  <rect x="304" y="210" width="116" height="34" rx="10" fill="#0f172a" stroke="#334155"/>
-  <text x="322" y="231" fill="#cbd5e1" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="13">India · IN</text>
+  <rect x="468" y="208" width="110" height="34" rx="10" fill="#0f172a" stroke="#334155"/>
+  <text x="486" y="229" fill="#cbd5e1" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="13">India · IN</text>
 
-  <rect x="432" y="210" width="174" height="34" rx="10" fill="#0f172a" stroke="#8b5cf6" stroke-opacity="0.45"/>
-  <text x="450" y="231" fill="#ddd6fe" font-family="'SFMono-Regular',Consolas,Menlo,monospace" font-size="12.5">GPL-3.0 Maintainer</text>
+  <rect x="590" y="208" width="170" height="34" rx="10" fill="#0f172a" stroke="#8b5cf6" stroke-opacity="0.45"/>
+  <text x="608" y="229" fill="#ddd6fe" font-family="'SFMono-Regular',Consolas,Menlo,monospace" font-size="12">GPL-3.0 Maintainer</text>
 
   <!-- Right Panel: Live Equalizer Card -->
-  <g transform="translate(838, 56)">
-    <rect width="294" height="188" rx="18" fill="#0b1120" fill-opacity="0.82" stroke="#8b5cf6" stroke-opacity="0.35"/>
+  <g transform="translate(866, 56)">
+    <rect width="286" height="188" rx="18" fill="#0b1120" fill-opacity="0.82" stroke="#8b5cf6" stroke-opacity="0.35"/>
     <circle cx="24" cy="24" r="5" fill="#fb7185"/>
     <circle cx="42" cy="24" r="5" fill="#fbbf24"/>
     <circle cx="60" cy="24" r="5" fill="#34d399"/>
-    <text x="84" y="28" fill="#94a3b8" font-family="'SFMono-Regular',Consolas,Menlo,monospace" font-size="11" letter-spacing="1.1">VYBORA // AUDIO ENGINE</text>
-    <line x1="16" y1="42" x2="278" y2="42" stroke="#1e293b" stroke-width="1"/>
+    <text x="82" y="28" fill="#94a3b8" font-family="'SFMono-Regular',Consolas,Menlo,monospace" font-size="10.5" letter-spacing="1.1">VYBORA // AUDIO ENGINE</text>
+    <line x1="16" y1="42" x2="270" y2="42" stroke="#1e293b" stroke-width="1"/>
     <g transform="translate(30, 56)">
       {''.join(bars)}
     </g>
@@ -397,6 +457,91 @@ def render_cta_and_footer() -> None:
     write_svg("footer-waves.svg", footer_svg)
 
 
+def render_portrait_showcase() -> None:
+    photo_uri = get_portrait_data_uri(size=440, quality=88)
+    ascii_lines = build_ascii_lines(cols=84, rows=42)
+    ascii_svg_rows = []
+    for i, line in enumerate(ascii_lines):
+        y = 82 + i * 8.6
+        # Replace leading/ordinary spaces with non-breaking spaces so monospace spacing stays locked
+        safe_line = esc(line).replace(" ", "&#160;")
+        ascii_svg_rows.append(
+            f'<text x="514" y="{y:.1f}" fill="url(#asciiGrad)" font-family="\'SFMono-Regular\',Consolas,\'Liberation Mono\',Menlo,monospace" font-size="7.4" xml:space="preserve">{safe_line}</text>'
+        )
+
+    photo_layer = ""
+    if photo_uri:
+        photo_layer = (
+            f'<image href="{photo_uri}" x="28" y="28" width="428" height="428" clip-path="url(#photoClip)" preserveAspectRatio="xMidYMid slice"/>'
+        )
+
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="484" viewBox="0 0 1200 484" fill="none" role="img" aria-label="Nilesh Kumar Nayak Portrait and ASCII Matrix">
+  <defs>
+    <linearGradient id="psBg" x1="0" y1="0" x2="1200" y2="484" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#060914"/>
+      <stop offset="50%" stop-color="#0b1122"/>
+      <stop offset="100%" stop-color="#070b16"/>
+    </linearGradient>
+    <linearGradient id="psBorder" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.65"/>
+      <stop offset="50%" stop-color="#22d3ee" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0.55"/>
+    </linearGradient>
+    <linearGradient id="asciiGrad" gradientUnits="userSpaceOnUse" x1="514" y1="0" x2="1208" y2="0" spreadMethod="repeat">
+      <stop offset="0%" stop-color="#ff5f6d"/>
+      <stop offset="20%" stop-color="#ffc371"/>
+      <stop offset="40%" stop-color="#34d399"/>
+      <stop offset="60%" stop-color="#22d3ee"/>
+      <stop offset="80%" stop-color="#a78bfa"/>
+      <stop offset="100%" stop-color="#ff5f6d"/>
+      <animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="694 0" dur="6.5s" repeatCount="indefinite"/>
+    </linearGradient>
+    <linearGradient id="scanLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#22d3ee" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="photoClip"><rect x="28" y="28" width="428" height="428" rx="18"/></clipPath>
+    <filter id="hudGlow" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+  </defs>
+
+  <rect x="1" y="1" width="1198" height="482" rx="22" fill="url(#psBg)" stroke="url(#psBorder)" stroke-width="1.5"/>
+
+  <!-- Left Panel: Real Cyber Portrait -->
+  <rect x="24" y="24" width="436" height="436" rx="20" fill="none" stroke="#8b5cf6" stroke-width="2.5" filter="url(#hudGlow)" opacity="0.28">
+    <animate attributeName="opacity" values="0.18;0.45;0.18" dur="4s" repeatCount="indefinite"/>
+  </rect>
+  <rect x="24" y="24" width="436" height="436" rx="20" fill="#0d1322" stroke="#8b5cf6" stroke-opacity="0.6" stroke-width="1.5"/>
+  {photo_layer}
+  <g clip-path="url(#photoClip)">
+    <rect x="28" y="28" width="428" height="3" fill="url(#scanLine)">
+      <animate attributeName="y" values="28;452;28" dur="5.2s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="28" y="394" width="428" height="62" fill="#060914" fill-opacity="0.78"/>
+    <text x="48" y="422" fill="#f8fafc" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif" font-size="16" font-weight="800">Nilesh Kumar Nayak</text>
+    <text x="48" y="442" fill="#67e8f9" font-family="'SFMono-Regular',Consolas,Menlo,monospace" font-size="11.5" font-weight="700">DEVELOPER_ID // @nilesshkumarnayak-bot</text>
+  </g>
+  <!-- HUD Corner Brackets -->
+  <path d="M24 52V24H52M432 24H460V52M24 432V460H52M432 460H460V432" stroke="#22d3ee" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Right Panel: Animated Rainbow ASCII Matrix -->
+  <rect x="482" y="24" width="694" height="436" rx="20" fill="#070b15" stroke="#22d3ee" stroke-opacity="0.45" stroke-width="1.4"/>
+  <rect x="482" y="24" width="694" height="38" rx="20" fill="#0f172a"/>
+  <rect x="482" y="44" width="694" height="18" fill="#0f172a"/>
+  <circle cx="508" cy="43" r="5" fill="#fb7185"/>
+  <circle cx="526" cy="43" r="5" fill="#fbbf24"/>
+  <circle cx="544" cy="43" r="5" fill="#34d399"/>
+  <text x="568" y="47" fill="#94a3b8" font-family="'SFMono-Regular',Consolas,Menlo,monospace" font-size="12">nilesh@matrix:~ $ ascii-portrait --render --neon</text>
+  <rect x="920" y="36" width="7" height="14" fill="#22d3ee">
+    <animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/>
+  </rect>
+  {''.join(ascii_svg_rows)}
+</svg>"""
+    write_svg("portrait-showcase.svg", svg)
+
+
 def main() -> None:
     stats_path = Path(sys.argv[1]) if len(sys.argv) > 1 else None
     stats = {}
@@ -405,14 +550,16 @@ def main() -> None:
 
     render_hero_banner()
     render_about_card()
+    render_portrait_showcase()
 
     for slug, kicker, title, accent in [
         ("skills", "01 // ARSENAL", "Tech Stack & Engineering Tools", "#8b5cf6"),
-        ("projects", "02 // OPEN SOURCE", "Featured Projects & Releases", "#22d3ee"),
-        ("services", "03 // CAPABILITIES", "What I Architect & Ship", "#34d399"),
-        ("stats", "04 // TELEMETRY", "GitHub Stats & Languages", "#f59e0b"),
-        ("snake", "05 // CONTRIBUTION GRAPH", "Contribution Snake", "#22d3ee"),
-        ("connect", "06 // CONNECT", "Find Me Online", "#8b5cf6"),
+        ("portrait", "02 // IDENTITY", "Developer Portrait & ASCII Matrix", "#22d3ee"),
+        ("projects", "03 // OPEN SOURCE", "Featured Projects & Releases", "#22d3ee"),
+        ("services", "04 // CAPABILITIES", "What I Architect & Ship", "#34d399"),
+        ("stats", "05 // TELEMETRY", "GitHub Stats & Languages", "#f59e0b"),
+        ("snake", "06 // CONTRIBUTION GRAPH", "Contribution Snake", "#22d3ee"),
+        ("connect", "07 // CONNECT", "Find Me Online", "#8b5cf6"),
     ]:
         render_heading(slug, kicker, title, accent)
 

@@ -44,6 +44,12 @@
 
 <br/>
 
+<img src="./ui/heading-portrait.svg" alt="Developer Portrait & ASCII Matrix" width="100%" />
+
+<img src="./ui/portrait-showcase.svg" alt="Nilesh Kumar Nayak Portrait & ASCII Art" width="100%" />
+
+<br/><br/>
+
 <img src="./ui/heading-projects.svg" alt="Featured Projects & Releases" width="100%" />
 
 <p align="center">
