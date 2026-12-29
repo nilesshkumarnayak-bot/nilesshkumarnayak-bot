@@ -351,64 +351,273 @@ def render_social_card(slug: str, label: str, handle: str, color: str, icon_svg:
     write_svg(f"social-{slug}.svg", svg)
 
 
+def _render_donut_panel(
+    x: int,
+    y: int,
+    w: int,
+    h: int,
+    title: str,
+    center_val: str,
+    center_sub: str,
+    items: list[dict],
+) -> str:
+    import math
+
+    cx = x + 114
+    cy = y + 122
+    r = 58
+    circ = 2 * math.pi * r
+    total_pct = sum(float(it["pct"]) for it in items) or 100.0
+    offset = 0.0
+    arcs = [f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="#1e293b" stroke-width="18"/>']
+    legends = []
+
+    for idx, it in enumerate(items[:5]):
+        pct = float(it["pct"])
+        seg = (pct / total_pct) * circ
+        color = it["color"]
+        arcs.append(
+            f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{color}" stroke-width="18" '
+            f'stroke-dasharray="{seg:.2f} {circ - seg:.2f}" stroke-dashoffset="{-offset:.2f}" '
+            f'transform="rotate(-90 {cx} {cy})"/>'
+        )
+        offset += seg
+
+        ly = y + 70 + idx * 28
+        lx = x + 220
+        legends.append(
+            f'<circle cx="{lx}" cy="{ly}" r="5" fill="{color}"/>'
+            f'<text x="{lx + 16}" y="{ly + 4}" fill="#e2e8f0" font-family="-apple-system,BlinkMacSystemFont,\'Segoe UI\',sans-serif" font-size="13.5" font-weight="600">{esc(it["name"])}</text>'
+            f'<text x="{x + w - 24}" y="{ly + 4}" text-anchor="end" fill="{color}" font-family="\'SFMono-Regular\',Consolas,Menlo,monospace" font-size="13" font-weight="700">{pct:.1f}%</text>'
+        )
+
+    return f"""
+  <rect x="{x}" y="{y}" width="{w}" height="{h}" rx="16" fill="#0d1322" stroke="#334155" stroke-width="1.2"/>
+  <text x="{x + 22}" y="{y + 34}" fill="#f8fafc" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="15.5" font-weight="700">{esc(title)}</text>
+  {''.join(arcs)}
+  <text x="{cx}" y="{cy + 4}" text-anchor="middle" fill="#f8fafc" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="23" font-weight="800">{esc(center_val)}</text>
+  <text x="{cx}" y="{cy + 22}" text-anchor="middle" fill="#94a3b8" font-family="'SFMono-Regular',Consolas,Menlo,monospace" font-size="11">{esc(center_sub)}</text>
+  {''.join(legends)}"""
+
+
 def render_stats_dashboard(stats: dict) -> None:
+    import math
+
     repos = int(stats.get("repo_count", 10))
-    contributions = int(stats.get("contributions", 109))
-    commits = int(stats.get("commits", 99))
+    contributions = int(stats.get("contributions", 111))
     stars = int(stats.get("total_stars", 1))
-    langs = stats.get("langs") or [
-        {"name": "Kotlin", "pct": 42, "color": "#8b5cf6"},
-        {"name": "TypeScript", "pct": 33, "color": "#38bdf8"},
-        {"name": "HTML/CSS", "pct": 15, "color": "#f97316"},
-        {"name": "PHP/SQL", "pct": 10, "color": "#34d399"},
+    followers = int(stats.get("followers", 0))
+    cur_streak = int(stats.get("current_streak", 0))
+    cur_range = str(stats.get("current_streak_range", "Start today"))
+    long_streak = int(stats.get("longest_streak", 0))
+    long_range = str(stats.get("longest_streak_range", "-"))
+    weekday_counts = stats.get("weekday_counts") or [0, 0, 0, 0, 0, 0, 0]
+    repo_langs = stats.get("repo_langs") or [{"name": "TypeScript", "pct": 66.7, "color": "#38bdf8"}]
+    code_langs = stats.get("langs") or [{"name": "Kotlin", "pct": 75.0, "color": "#8b5cf6"}]
+    code_kb = int(stats.get("code_kb", 0))
+    code_label = f"{code_kb / 1024:.1f}M" if code_kb >= 1024 else f"{code_kb}K"
+
+    # Streak circular gauge math
+    sr = 42
+    scirc = 2 * math.pi * sr
+    ratio = min(1.0, max(0.08, cur_streak / max(1, long_streak, 14))) if cur_streak > 0 else 0.06
+    sfill = ratio * scirc
+
+    # Weekday bar chart
+    days_labels = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+    max_wd = max(weekday_counts) or 1
+    best_wd_idx = weekday_counts.index(max(weekday_counts))
+    wd_bars = []
+    for i, (dl, cnt) in enumerate(zip(days_labels, weekday_counts)):
+        bx = 642 + i * 74
+        bh = max(8, int((cnt / max_wd) * 90))
+        by = 204 - bh
+        is_peak = i == best_wd_idx and cnt > 0
+        fill = "url(#wdPeakGrad)" if is_peak else "url(#wdBarGrad)"
+        txt_col = "#f8fafc" if is_peak else "#94a3b8"
+        wd_bars.append(
+            f'<text x="{bx + 18}" y="{by - 8}" text-anchor="middle" fill="{txt_col}" font-family="\'SFMono-Regular\',Consolas,Menlo,monospace" font-size="11.5" font-weight="700">{cnt}</text>'
+            f'<rect x="{bx}" y="{by}" width="36" height="{bh}" rx="8" fill="{fill}"/>'
+            f'<text x="{bx + 18}" y="224" text-anchor="middle" fill="#64748b" font-family="\'SFMono-Regular\',Consolas,Menlo,monospace" font-size="11.5">{dl}</text>'
+        )
+
+    donut_repos = _render_donut_panel(26, 260, 562, 224, "Top Languages by Repository", str(repos), "repos", repo_langs)
+    donut_code = _render_donut_panel(612, 260, 562, 224, "Top Languages by Code Size", code_label, "bytes", code_langs)
+
+    bottom_pills = [
+        ("Public Repos", str(repos), "#38bdf8"),
+        ("Total Stars", str(stars), "#f59e0b"),
+        ("Followers", str(followers), "#34d399"),
     ]
-
-    metrics = [
-        ("PUBLIC REPOS", str(repos), "#22d3ee"),
-        ("CONTRIBUTIONS", str(contributions), "#8b5cf6"),
-        ("TOTAL COMMITS", str(commits), "#34d399"),
-        ("STARS EARNED", str(stars), "#f59e0b"),
-    ]
-    metric_cards = []
-    for i, (label, val, color) in enumerate(metrics):
-        x = 24 + i * 288
-        metric_cards.append(
-            f'<rect x="{x}" y="22" width="270" height="88" rx="14" fill="#111827" stroke="{color}" stroke-opacity="0.45"/>'
-            f'<text x="{x + 20}" y="48" fill="#94a3b8" font-family="\'SFMono-Regular\',Consolas,Menlo,monospace" font-size="11.5" font-weight="700" letter-spacing="1.1">{esc(label)}</text>'
-            f'<text x="{x + 20}" y="88" fill="{color}" font-family="-apple-system,BlinkMacSystemFont,\'Segoe UI\',sans-serif" font-size="34" font-weight="800">{esc(val)}</text>'
+    pills_svg = []
+    for i, (lbl, val, col) in enumerate(bottom_pills):
+        px = 26 + i * 388
+        pills_svg.append(
+            f'<rect x="{px}" y="504" width="372" height="52" rx="14" fill="#0d1322" stroke="{col}" stroke-opacity="0.38"/>'
+            f'<circle cx="{px + 24}" cy="530" r="5" fill="{col}"/>'
+            f'<text x="{px + 40}" y="535" fill="#cbd5e1" font-family="-apple-system,BlinkMacSystemFont,\'Segoe UI\',sans-serif" font-size="14.5" font-weight="600">{esc(lbl)}</text>'
+            f'<text x="{px + 348}" y="536" text-anchor="end" fill="{col}" font-family="\'SFMono-Regular\',Consolas,Menlo,monospace" font-size="20" font-weight="800">{esc(val)}</text>'
         )
 
-    bar_total_w = 1152
-    bar_x = 24.0
-    bar_rects = []
-    legend_items = []
-    for idx, item in enumerate(langs[:5]):
-        pct = float(item["pct"])
-        w = max(8.0, (pct / 100.0) * bar_total_w)
-        if idx == len(langs[:5]) - 1:
-            w = max(8.0, 24 + bar_total_w - bar_x)
-        color = item["color"]
-        bar_rects.append(
-            f'<rect x="{bar_x:.1f}" y="148" width="{w:.1f}" height="12" fill="{color}"/>'
-        )
-        bar_x += w
-        lx = 24 + idx * 225
-        legend_items.append(
-            f'<circle cx="{lx + 6}" cy="184" r="5" fill="{color}"/>'
-            f'<text x="{lx + 18}" y="188" fill="#cbd5e1" font-family="\'SFMono-Regular\',Consolas,Menlo,monospace" font-size="12">{esc(item["name"])} · {pct:.1f}%</text>'
-        )
-
-    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="214" viewBox="0 0 1200 214" fill="none" role="img" aria-label="GitHub Stats Dashboard">
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="580" viewBox="0 0 1200 580" fill="none" role="img" aria-label="GitHub Stats Dashboard">
   <defs>
-    <clipPath id="langBarClip"><rect x="24" y="148" width="1152" height="12" rx="6"/></clipPath>
+    <linearGradient id="stBorder" x1="0" y1="0" x2="1200" y2="580" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.6"/>
+      <stop offset="50%" stop-color="#22d3ee" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0.5"/>
+    </linearGradient>
+    <linearGradient id="wdBarGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8b5cf6"/>
+      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0.65"/>
+    </linearGradient>
+    <linearGradient id="wdPeakGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="55%" stop-color="#67e8f9"/>
+      <stop offset="100%" stop-color="#8b5cf6"/>
+    </linearGradient>
+    <linearGradient id="streakGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="50%" stop-color="#ec4899"/>
+      <stop offset="100%" stop-color="#8b5cf6"/>
+    </linearGradient>
   </defs>
-  <rect x="1" y="1" width="1198" height="212" rx="18" fill="#090d1a" stroke="#334155" stroke-width="1.4"/>
-  {''.join(metric_cards)}
-  <text x="24" y="136" fill="#94a3b8" font-family="'SFMono-Regular',Consolas,Menlo,monospace" font-size="11.5" font-weight="700" letter-spacing="1.2">LANGUAGE DISTRIBUTION ACROSS PUBLIC REPOSITORIES</text>
-  <g clip-path="url(#langBarClip)">{''.join(bar_rects)}</g>
-  {''.join(legend_items)}
+
+  <rect x="1" y="1" width="1198" height="578" rx="20" fill="#070b15" stroke="url(#stBorder)" stroke-width="1.5"/>
+  <text x="28" y="38" fill="#f472b6" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="18" font-weight="800">GitHub Stats</text>
+  <text x="1172" y="38" text-anchor="end" fill="#64748b" font-family="'SFMono-Regular',Consolas,Menlo,monospace" font-size="12">live from GitHub · updates every day</text>
+
+  <!-- Top-Left: Contributions & Streaks -->
+  <rect x="26" y="56" width="562" height="186" rx="16" fill="#0d1322" stroke="#334155" stroke-width="1.2"/>
+  <text x="114" y="138" text-anchor="middle" fill="#38bdf8" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="38" font-weight="800">{contributions:,}</text>
+  <text x="114" y="164" text-anchor="middle" fill="#cbd5e1" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="13.5" font-weight="600">Contributions</text>
+  <text x="114" y="182" text-anchor="middle" fill="#64748b" font-family="'SFMono-Regular',Consolas,Menlo,monospace" font-size="11">last 12 months</text>
+
+  <!-- Center Streak Gauge -->
+  <circle cx="307" cy="124" r="{sr}" fill="none" stroke="#1e293b" stroke-width="8"/>
+  <circle cx="307" cy="124" r="{sr}" fill="none" stroke="url(#streakGrad)" stroke-width="8" stroke-linecap="round"
+    stroke-dasharray="{sfill:.2f} {scirc - sfill:.2f}" transform="rotate(-90 307 124)"/>
+  <circle cx="307" cy="82" r="5" fill="#f59e0b"/>
+  <text x="307" y="132" text-anchor="middle" fill="#f8fafc" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="26" font-weight="800">{cur_streak}</text>
+  <text x="307" y="192" text-anchor="middle" fill="#f472b6" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="13.5" font-weight="700">Current Streak</text>
+  <text x="307" y="210" text-anchor="middle" fill="#64748b" font-family="'SFMono-Regular',Consolas,Menlo,monospace" font-size="11">{esc(cur_range)}</text>
+
+  <!-- Right Longest Streak -->
+  <text x="496" y="138" text-anchor="middle" fill="#a78bfa" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="38" font-weight="800">{long_streak}</text>
+  <text x="496" y="164" text-anchor="middle" fill="#cbd5e1" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="13.5" font-weight="600">Longest Streak</text>
+  <text x="496" y="182" text-anchor="middle" fill="#64748b" font-family="'SFMono-Regular',Consolas,Menlo,monospace" font-size="11">{esc(long_range)}</text>
+
+  <!-- Top-Right: Contributions by Weekday -->
+  <rect x="612" y="56" width="562" height="186" rx="16" fill="#0d1322" stroke="#334155" stroke-width="1.2"/>
+  <text x="634" y="86" fill="#f8fafc" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="15.5" font-weight="700">Contributions by Weekday</text>
+  <text x="1152" y="86" text-anchor="end" fill="#64748b" font-family="'SFMono-Regular',Consolas,Menlo,monospace" font-size="12">most active: {days_labels[best_wd_idx]}</text>
+  {''.join(wd_bars)}
+
+  {donut_repos}
+  {donut_code}
+  {''.join(pills_svg)}
 </svg>"""
     write_svg("stats-dashboard.svg", svg)
+
+
+def render_activity_dashboard(stats: dict) -> None:
+    weeks = stats.get("heatmap_weeks") or [[0] * 7 for _ in range(26)]
+    active_days = int(stats.get("active_days", 0))
+    best_day = int(stats.get("best_day", 0))
+    this_week = int(stats.get("this_week", 0))
+    langs = stats.get("langs") or [{"name": "Kotlin", "pct": 75.0, "color": "#8b5cf6"}]
+
+    def heat_color(cnt: int) -> str:
+        if cnt <= 0:
+            return "#161d2f"
+        if cnt <= 2:
+            return "#0e7490"
+        if cnt <= 5:
+            return "#22d3ee"
+        if cnt <= 10:
+            return "#8b5cf6"
+        return "#f472b6"
+
+    cells = []
+    # Pad to 26 weeks if fewer
+    padded = ([[0] * 7] * max(0, 26 - len(weeks))) + weeks[-26:]
+    for wi, week in enumerate(padded):
+        for di in range(7):
+            cnt = week[di] if di < len(week) else 0
+            cx = 508 + wi * 24
+            cy = 72 + di * 19
+            cells.append(f'<rect x="{cx}" y="{cy}" width="17" height="14" rx="3.5" fill="{heat_color(cnt)}"/>')
+
+    legend_colors = ["#161d2f", "#0e7490", "#22d3ee", "#8b5cf6", "#f472b6"]
+    legend_sq = "".join(
+        f'<rect x="{546 + i * 19}" y="213" width="14" height="11" rx="3" fill="{c}"/>'
+        for i, c in enumerate(legend_colors)
+    )
+
+    code_bars = []
+    for idx, item in enumerate(langs[:3]):
+        bx = 32 + idx * 384
+        pct = float(item["pct"])
+        col = item["color"]
+        fill_w = max(14.0, (pct / 100.0) * 352.0)
+        code_bars.append(
+            f'<text x="{bx}" y="352" fill="#e2e8f0" font-family="-apple-system,BlinkMacSystemFont,\'Segoe UI\',sans-serif" font-size="14" font-weight="600">{esc(item["name"])}</text>'
+            f'<text x="{bx + 352}" y="352" text-anchor="end" fill="{col}" font-family="\'SFMono-Regular\',Consolas,Menlo,monospace" font-size="13.5" font-weight="700">{pct:.1f}%</text>'
+            f'<rect x="{bx}" y="364" width="352" height="8" rx="4" fill="#1e293b"/>'
+            f'<rect x="{bx}" y="364" width="{fill_w:.1f}" height="8" rx="4" fill="{col}"/>'
+        )
+
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="404" viewBox="0 0 1200 404" fill="none" role="img" aria-label="Spent My Time Activity">
+  <defs>
+    <linearGradient id="acBorder" x1="0" y1="0" x2="1200" y2="404" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.55"/>
+      <stop offset="50%" stop-color="#8b5cf6" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#f472b6" stop-opacity="0.55"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="1" y="1" width="1198" height="402" rx="20" fill="#070b15" stroke="url(#acBorder)" stroke-width="1.5"/>
+  <text x="28" y="38" fill="#67e8f9" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="18" font-weight="800">Spent My Time</text>
+  <text x="1172" y="38" text-anchor="end" fill="#64748b" font-family="'SFMono-Regular',Consolas,Menlo,monospace" font-size="12">last 26 weeks · every square is a day</text>
+
+  <!-- Left Code Card -->
+  <rect x="28" y="62" width="444" height="224" rx="16" fill="#0d1322" stroke="#334155" stroke-width="1.2"/>
+  <circle cx="52" cy="84" r="5" fill="#fb7185"/>
+  <circle cx="70" cy="84" r="5" fill="#fbbf24"/>
+  <circle cx="88" cy="84" r="5" fill="#34d399"/>
+  <text x="112" y="88" fill="#64748b" font-family="'SFMono-Regular',Consolas,Menlo,monospace" font-size="11.5">nilesh.config.ts</text>
+  <line x1="28" y1="104" x2="472" y2="104" stroke="#1e293b" stroke-width="1"/>
+  <text x="46" y="134" fill="#c084fc" font-family="'SFMono-Regular',Consolas,Menlo,monospace" font-size="14">const <tspan fill="#38bdf8">dev</tspan> <tspan fill="#94a3b8">=</tspan> <tspan fill="#f8fafc">{{</tspan></text>
+  <text x="64" y="160" fill="#94a3b8" font-family="'SFMono-Regular',Consolas,Menlo,monospace" font-size="14">name: <tspan fill="#a7f3d0">"Nilesh Kumar Nayak"</tspan>,</text>
+  <text x="64" y="186" fill="#94a3b8" font-family="'SFMono-Regular',Consolas,Menlo,monospace" font-size="14">role: <tspan fill="#a7f3d0">"Web &amp; Android Dev"</tspan>,</text>
+  <text x="64" y="212" fill="#94a3b8" font-family="'SFMono-Regular',Consolas,Menlo,monospace" font-size="14">stack: [<tspan fill="#fde68a">"Kotlin"</tspan>, <tspan fill="#fde68a">"TS"</tspan>, <tspan fill="#fde68a">"React"</tspan>]</text>
+  <text x="46" y="238" fill="#f8fafc" font-family="'SFMono-Regular',Consolas,Menlo,monospace" font-size="14">}};</text>
+  <text x="46" y="264" fill="#67e8f9" font-family="'SFMono-Regular',Consolas,Menlo,monospace" font-size="13.5">building <tspan fill="#34d399">"VYBORA Music"</tspan></text>
+  <rect x="234" y="252" width="8" height="15" fill="#22d3ee">
+    <animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/>
+  </rect>
+
+  <!-- Right 26-Week Heatmap -->
+  {''.join(cells)}
+  <text x="508" y="222" fill="#64748b" font-family="'SFMono-Regular',Consolas,Menlo,monospace" font-size="11.5">Less</text>
+  {legend_sq}
+  <text x="648" y="222" fill="#64748b" font-family="'SFMono-Regular',Consolas,Menlo,monospace" font-size="11.5">More</text>
+
+  <!-- Heatmap Summary Numbers -->
+  <text x="508" y="266" fill="#34d399" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="26" font-weight="800">{active_days}</text>
+  <text x="508" y="286" fill="#64748b" font-family="'SFMono-Regular',Consolas,Menlo,monospace" font-size="11.5">Active days</text>
+
+  <text x="738" y="266" fill="#f59e0b" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="26" font-weight="800">{best_day}</text>
+  <text x="738" y="286" fill="#64748b" font-family="'SFMono-Regular',Consolas,Menlo,monospace" font-size="11.5">Best day</text>
+
+  <text x="968" y="266" fill="#38bdf8" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="26" font-weight="800">{this_week}</text>
+  <text x="968" y="286" fill="#64748b" font-family="'SFMono-Regular',Consolas,Menlo,monospace" font-size="11.5">This week</text>
+
+  <!-- Bottom: Where My Code Goes -->
+  <line x1="28" y1="306" x2="1172" y2="306" stroke="#1e293b" stroke-width="1"/>
+  <text x="32" y="330" fill="#94a3b8" font-family="'SFMono-Regular',Consolas,Menlo,monospace" font-size="12" font-weight="700" letter-spacing="1.1">WHERE MY CODE GOES</text>
+  {''.join(code_bars)}
+</svg>"""
+    write_svg("activity-dashboard.svg", svg)
 
 
 def render_cta_and_footer() -> None:
@@ -557,9 +766,10 @@ def main() -> None:
         ("portrait", "02 // IDENTITY", "Developer Portrait & ASCII Matrix", "#22d3ee"),
         ("projects", "03 // OPEN SOURCE", "Featured Projects & Releases", "#22d3ee"),
         ("services", "04 // CAPABILITIES", "What I Architect & Ship", "#34d399"),
-        ("stats", "05 // TELEMETRY", "GitHub Stats & Languages", "#f59e0b"),
-        ("snake", "06 // CONTRIBUTION GRAPH", "Contribution Snake", "#22d3ee"),
-        ("connect", "07 // CONNECT", "Find Me Online", "#8b5cf6"),
+        ("stats", "05 // TELEMETRY", "GitHub Stats & Languages", "#f472b6"),
+        ("activity", "06 // CODING CADENCE", "Spent My Time", "#22d3ee"),
+        ("snake", "07 // CONTRIBUTION GRAPH", "Contribution Snake", "#34d399"),
+        ("connect", "08 // CONNECT", "Find Me Online", "#8b5cf6"),
     ]:
         render_heading(slug, kicker, title, accent)
 
@@ -613,6 +823,7 @@ def main() -> None:
         render_social_card(slug, label, handle, color, icon)
 
     render_stats_dashboard(stats)
+    render_activity_dashboard(stats)
     render_cta_and_footer()
 
 

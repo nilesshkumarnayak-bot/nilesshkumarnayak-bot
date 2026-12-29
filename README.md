@@ -80,6 +80,12 @@
 
 <br/><br/>
 
+<img src="./ui/heading-activity.svg" alt="Spent My Time" width="100%" />
+
+<img src="./ui/activity-dashboard.svg" alt="Spent My Time Activity Heatmap" width="100%" />
+
+<br/><br/>
+
 <img src="./ui/heading-snake.svg" alt="Contribution Snake" width="100%" />
 
 <picture>
