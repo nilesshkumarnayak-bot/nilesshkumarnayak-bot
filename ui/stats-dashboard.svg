@@ -34,11 +34,11 @@
   <!-- Center Streak Gauge -->
   <circle cx="307" cy="124" r="42" fill="none" stroke="#1e293b" stroke-width="8"/>
   <circle cx="307" cy="124" r="42" fill="none" stroke="url(#streakGrad)" stroke-width="8" stroke-linecap="round"
-    stroke-dasharray="21.11 242.78" transform="rotate(-90 307 124)"/>
+    stroke-dasharray="15.83 248.06" transform="rotate(-90 307 124)"/>
   <circle cx="307" cy="82" r="5" fill="#f59e0b"/>
-  <text x="307" y="132" text-anchor="middle" fill="#f8fafc" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="26" font-weight="800">1</text>
+  <text x="307" y="132" text-anchor="middle" fill="#f8fafc" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="26" font-weight="800">0</text>
   <text x="307" y="192" text-anchor="middle" fill="#f472b6" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="13.5" font-weight="700">Current Streak</text>
-  <text x="307" y="210" text-anchor="middle" fill="#64748b" font-family="'SFMono-Regular',Consolas,Menlo,monospace" font-size="11">Dec 29 - Dec 29</text>
+  <text x="307" y="210" text-anchor="middle" fill="#64748b" font-family="'SFMono-Regular',Consolas,Menlo,monospace" font-size="11">Start today</text>
 
   <!-- Right Longest Streak -->
   <text x="496" y="138" text-anchor="middle" fill="#a78bfa" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="38" font-weight="800">4</text>

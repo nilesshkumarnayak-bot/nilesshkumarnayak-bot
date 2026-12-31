@@ -4,8 +4,8 @@
   "followers": 1,
   "contributions": 112,
   "commits": 102,
-  "current_streak": 1,
-  "current_streak_range": "Dec 29 - Dec 29",
+  "current_streak": 0,
+  "current_streak_range": "Start today",
   "longest_streak": 4,
   "longest_streak_range": "Aug 3 - Aug 6",
   "weekday_counts": [
@@ -297,6 +297,7 @@
       0,
       0,
       7,
+      0,
       0
     ]
   ],
